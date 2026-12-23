@@ -10,7 +10,7 @@
               ['Proof',[['Proof, sample, not yet','#proof'],['Rope maths and review','#depth']]]],
       plain:['Honest limits','#limits'],
       ctas:[['Try the coach','#try'],['See the Lens plan','#build']]},
-    fearless:{brand:'Fearless Ledger',mark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+    fearless:{brand:'Fearless Ledger',mark:'<svg class="fl-logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="flGradPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00aeef"/><stop offset=".55" stop-color="#2b4bff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#flGradPanel)"/><path d="M24 9l10 3.4V22c0 7-4.2 12.3-10 15-5.8-2.7-10-8-10-15v-9.6z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M18.5 19h11M18.5 24h11M18.5 29h7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
       groups:[['Scoring',[['Scoring weights','#weights'],['Ban targets and risk','#depth']]],
               ['Planner',[['Draft planner','#planner'],['Pool cliffs','#pools']]],
               ['Series',[['Series projection','#projection'],['Coach data','#coachdata']]],
@@ -45,7 +45,20 @@
     +'<div class="cl-foot"><a class="cl-cta cl-cta-solid" href="'+c.ctas[0][1]+'">'+c.ctas[0][0]+'</a>'
     +'<a class="cl-cta cl-cta-outline" href="'+c.ctas[1][1]+'">'+c.ctas[1][0]+'</a></div>';
   panel.innerHTML=html;
-  function close(){ if(panel.classList.contains('open')) burger.click(); }
+  function close(){
+    panel.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-label','Open menu');
+    document.body.classList.remove('cl-open','menu-open','menuOpen','nav-open');
+  }
+  // Any menu link (group item, plain row, CTA, brand) closes the fixed
+  // panel before the anchor jump, so scrolling back up never finds the
+  // menu still sitting over the top of the page.
+  panel.addEventListener('click',function(e){
+    if(e.target.closest('a[href^="#"]')) close();
+  });
+  window.addEventListener('hashchange',function(){ if(panel.classList.contains('open')) close(); });
   panel.querySelector('.cl-close').addEventListener('click',close);
   panel.querySelectorAll('.cl-group').forEach(function(group){
     var btn=group.querySelector('.cl-row');

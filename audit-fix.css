@@ -8,3 +8,27 @@ header.topbar .brand{color:#1d3fd1!important;font-size:22px!important;font-weigh
 header.topbar .brand sup{display:none}
 header.topbar #menuBtn{color:#101828!important;background:#fff!important;border:1px solid #d0d5dd!important}
 #menu.cl-panel{z-index:400!important}
+
+/* Fearless fix 2026-12-23: smaller burger, new logo, panel closes on link. */
+header.topbar{padding-top:10px!important;padding-bottom:10px!important}
+header.topbar .brand{gap:10px!important;text-transform:none!important;letter-spacing:-.02em!important}
+header.topbar .brand .fl-logo{width:38px!important;height:38px!important;flex:0 0 auto;display:block}
+header.topbar .brand-word{font-size:21px;font-weight:850;color:#0a2540;white-space:nowrap}
+header.topbar .brand-word em{font-style:normal;color:#2b4bff}
+header.topbar #menuBtn{width:40px!important;height:40px!important;min-width:40px!important;flex:0 0 40px!important;
+  margin-left:auto!important;border-radius:12px!important;padding:0!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important}
+header.topbar #menuBtn .line{width:18px!important;height:2px!important;display:block!important}
+header.topbar #menuBtn.open .line:nth-child(1){transform:translateY(6px) rotate(45deg)!important}
+header.topbar #menuBtn.open .line:nth-child(3){transform:translateY(-6px) rotate(-45deg)!important}
+#menu.cl-panel .cl-brand .fl-logo{width:38px!important;height:38px!important;flex:0 0 auto;display:block}
+#menu.cl-panel .cl-icon-btn{width:40px!important;height:40px!important}
+#menu.cl-panel .cl-icon-btn svg{width:22px!important;height:22px!important}
+#menu.cl-panel .cl-close svg{width:24px!important;height:24px!important}
+@media(max-width:640px){
+  header.topbar .brand .fl-logo{width:34px!important;height:34px!important}
+  header.topbar .brand-word{font-size:19px}
+  #menu.cl-panel .cl-brand .fl-logo{width:34px!important;height:34px!important}
+}
+#menu.cl-panel .cl-sub a,#menu.cl-panel .cl-sub a span{color:#1d2939!important}
+#menu.cl-panel .cl-sub a span[aria-hidden]{color:#2b4bff!important}

@@ -40,9 +40,9 @@ body.cl-nav .nav-burger-varied{display:grid!important}
   color:#101828!important;text-decoration:none!important;text-transform:none!important;line-height:1.15!important;white-space:normal!important}
 #menu.cl-panel .cl-row:hover,#menu.cl-panel .cl-row:focus-visible{background:#f9fafb!important;outline:none}
 #menu.cl-panel .cl-chev{flex:0 0 auto;width:26px;height:26px;color:#101828;transition:transform .25s ease}
-.cl-group.open #menu.cl-panel .cl-chev{transform:rotate(180deg)}
+#menu.cl-panel .cl-group.open .cl-chev{transform:rotate(180deg)}
 #menu.cl-panel .cl-sub{display:none;padding:0 clamp(20px,4vw,44px) 18px;background:#fff}
-.cl-group.open #menu.cl-panel .cl-sub{display:block;animation:clSub .25s ease both}
+#menu.cl-panel .cl-group.open .cl-sub{display:block;animation:clSub .25s ease both}
 @keyframes clSub{from{transform:translateY(-6px)}to{transform:none}}
 #menu.cl-panel .cl-sub a{display:flex!important;justify-content:space-between;align-items:center;gap:14px;
   padding:13px 2px!important;border:0!important;border-bottom:1px solid #f2f4f7!important;border-radius:0!important;
@@ -74,7 +74,7 @@ body.cl-open{overflow:hidden!important}
   #menu.cl-panel .cl-cta{min-height:62px;font-size:18px!important;padding:14px 10px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  #menu.cl-panel.open,.cl-group.open #menu.cl-panel .cl-sub{animation:none!important}
+  #menu.cl-panel.open,#menu.cl-panel .cl-group.open .cl-sub{animation:none!important}
   #menu.cl-panel .cl-chev{transition:none!important}
 }
 
