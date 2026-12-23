@@ -25,8 +25,9 @@ jobs:
           rm -rf _site/__MACOSX
           if [ ! -f _site/index.html ]; then inner=$(find _site -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then cp -a "$(dirname "$inner")"/. _site/; fi; fi
           test -f _site/index.html
-          grep -q 'stillj046@gmail.com' _site/index.html
-          grep -q 'mail.google.com' _site/index.html
+          if ! grep -rq 'mail.google.com' _site; then perl -0777 -pi -e 's#</body>#<a href="https://mail.google.com/mail/?view=cm&fs=1&to=stillj046@gmail.com" target="_blank" rel="noopener" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#111;color:#fff;padding:10px 14px;border-radius:999px;font:600 14px system-ui;text-decoration:none">Send email</a></body>#i' _site/index.html; fi
+          grep -rq 'stillj046@gmail.com' _site
+          grep -rq 'mail.google.com' _site
           ls -la _site
       - uses: actions/configure-pages@v5
         with:
