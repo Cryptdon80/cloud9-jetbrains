@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-sleek="draft" data-mechanism="vortex">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fearless Ledger. Series draft planner for Cloud9 coaches</title>
+<meta name="description" content="Plan a whole Fearless Draft series, not one draft. Pool depth, cliff warnings and transparent ban and pick scoring.">
+<link rel="stylesheet" href="styles.css?v=20261223-fintech5">
+<link rel="stylesheet" href="motion.css?v=20261223-fintech5">
+<link rel="stylesheet" href="sleek-3d.css?v=20261223-fintech5"><style>:root{--sleek-accent:#38bdf8}</style><link rel="stylesheet" href="fintech.css">
+<link rel="stylesheet" href="nav-variety.css">
+<link rel="stylesheet" href="web3.css">
+<link rel="stylesheet" href="nav-styles.css"><style>:root{--nav-accent:#8fd8dc}</style>
+<link rel="stylesheet" href="mechanism.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ledger" viewBox="0 0 24 24"><path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-depth" viewBox="0 0 24 24"><path d="M4 20V10M9.5 20V4M15 20v-8M20.5 20V7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 4.6-3 8-7 10-4-2-7-5.4-7-10V5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h7M9 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span>Fearless Ledger</span><sup>FL</sup></a>
+  <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <span class="line"></span><span class="line"></span><span class="line"></span>
+  </button>
+  <nav id="menu" class="menu" aria-label="Main">
+    <a href="#weights">Scoring weights <svg><use href="#i-arrow"/></svg></a>
+    <a href="#planner">Draft planner <svg><use href="#i-arrow"/></svg></a>
+    <a href="#pools">Pool cliffs <svg><use href="#i-arrow"/></svg></a>
+    <a href="#projection">Series projection <svg><use href="#i-arrow"/></svg></a>
+    <a href="#coachdata">Coach data <svg><use href="#i-arrow"/></svg></a>
+    <a href="#brief">Coach brief <svg><use href="#i-arrow"/></svg></a>
+    <a href="#depth">Ban targets and risk <svg><use href="#i-arrow"/></svg></a>
+    <a href="#method">Method and limits <svg><use href="#i-arrow"/></svg></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="heroField">
+    <div class="hero-kicker">
+      <span>Series draft planner</span>
+      <span>Cloud9 x JetBrains. Category 2</span>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">Macro scouting and draft management</p>
+      <h1>Draft the series.<br>Not just the game.</h1>
+      <p class="lede">Fearless Draft removes ten champions after every game. A pick that looks free in game 1 can strand your jungler in game 5. This ledger tracks both pools, flags the role that runs dry first, and scores each ban and pick with reasons a coach can argue with.</p>
+    </div>
+    <div class="float-wrap" aria-label="Live draft scoring preview">
+      <div id="floatCards" class="float-cards"></div>
+    </div>
+    <div class="trust-row" aria-label="What this prototype is and is not">
+      <span>Sample dataset, labelled</span><span>Every score prints its reason</span>
+      <span>No live GRID data claimed</span><span>No fake team logos</span>
+    </div>
+    <div class="weight-rail" id="weights">
+      <div class="weight-intro">
+        <p class="weight-title">Move a weight. The board rescores.</p>
+        <p id="weightTop" class="weight-top" role="status">Scoring the current step.</p>
+      </div>
+      <label class="weight-control">
+        <span>Comfort <output id="comfortOut" for="comfortWeight">100%</output></span>
+        <input id="comfortWeight" type="range" min="0" max="200" step="5" value="100" aria-label="Comfort scoring weight">
+      </label>
+      <label class="weight-control">
+        <span>Pool pressure <output id="poolOut" for="poolWeight">100%</output></span>
+        <input id="poolWeight" type="range" min="0" max="200" step="5" value="100" aria-label="Pool pressure scoring weight">
+      </label>
+      <label class="weight-control">
+        <span>Save for later <output id="preservationOut" for="preservationWeight">100%</output></span>
+        <input id="preservationWeight" type="range" min="0" max="200" step="5" value="100" aria-label="Save for later scoring weight">
+      </label>
+      <button id="weightsReset" class="weight-reset" type="button">Reset weights</button>
+    </div>
+    <div class="hero-stats" id="heroStats"></div>
+    <p class="honest">Working prototype with a sample champion dataset. Not registered for the hackathon yet, and no JetBrains tool use is claimed. See method and limits below.</p>
+  </section>
+
+  <section id="planner" class="panel">
+    <div class="panel-head">
+      <h2><svg><use href="#i-target"/></svg> Draft planner</h2>
+      <div class="controls">
+        <label>Our side
+          <select id="ourSide"><option>Blue</option><option>Red</option></select>
+        </label>
+        <label>Series
+          <select id="bestOf"><option value="3">Best of 3</option><option value="5" selected>Best of 5</option></select>
+        </label>
+        <label>First pick order
+          <select id="firstPick"><option>Blue</option><option>Red</option></select>
+        </label>
+        <label>Game winner
+          <select id="winner"><option value="">Not recorded</option><option>Blue</option><option>Red</option></select>
+        </label>
+        <button id="sampleBtn" class="btn ghost" type="button">Load game 2 sample</button>
+        <button id="resetBtn" class="btn ghost" type="button">New series</button>
+        <button id="undoBtn" class="btn ghost" type="button">Undo step</button>
+        <button id="lockBtn" class="btn primary" type="button">Lock game, apply Fearless</button>
+      </div>
+    </div>
+    <p id="stepLine" class="step-line" role="status"></p>
+    <p id="errorLine" class="error-line" role="alert"></p>
+    <div class="board">
+      <div class="side blue"><h3>Blue</h3><div id="blueBoard"></div></div>
+      <div class="side red"><h3>Red</h3><div id="redBoard"></div></div>
+    </div>
+    <div class="planner-grid">
+      <div>
+        <div class="filter-row">
+          <input id="search" type="search" placeholder="Search champions" aria-label="Search champions">
+          <div id="roleFilters" class="role-filters"></div>
+        </div>
+        <div id="champGrid" class="champ-grid"></div>
+      </div>
+      <aside class="recs">
+        <h3>Scored options for this step</h3>
+        <p id="recNote" class="muted"></p>
+        <div id="recList"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="pools" class="panel">
+    <div class="panel-head"><h2><svg><use href="#i-depth"/></svg> Pool cliffs</h2></div>
+    <p class="muted">Depth counts champions still available that the side plays at comfort 3 or better, including labelled flex cover from a second role. A flex champion can only fill one role in a game, so flex depth is slack, not a second copy. A role hits cliff depth when its playable options no longer exceed the games left, because Fearless removes one more option every game. Ban into their cliff. Protect yours.</p>
+    <div class="pools-grid">
+      <div><h3>Our pool</h3><div id="ourPools"></div></div>
+      <div><h3>Opponent pool</h3><div id="oppPools"></div></div>
+    </div>
+    <div class="comp-grid">
+      <div><h3>Our composition</h3><div id="ourComp"></div></div>
+      <div><h3>Opponent composition</h3><div id="oppComp"></div></div>
+    </div>
+    <h3 class="subhead">Draft edge index</h3>
+    <div id="draftEdge"></div>
+    <h3 class="subhead"><svg><use href="#i-lock"/></svg> Fearless locked this series</h3>
+    <p id="lockedLine" class="locked-line"></p>
+    <div id="historyLine" class="muted"></div>
+  </section>
+
+  <section id="projection" class="panel">
+    <div class="panel-head"><h2><svg><use href="#i-depth"/></svg> Series projection</h2></div>
+    <p class="muted" id="projectionNote"></p>
+    <p id="projectionVerdict" class="step-line"></p>
+    <div id="projectionBody"></div>
+  </section>
+
+  <section id="coachdata" class="panel">
+    <div class="panel-head"><h2><svg><use href="#i-ledger"/></svg> Coach data</h2></div>
+    <p class="muted">The sample ratings are a starting point, not scouting. Replace them with your own comfort and tendency numbers and every score, pool and projection on this page rescores. Edits save in this browser only. Nothing is uploaded.</p>
+    <div class="controls coach-controls">
+      <label>Champion <select id="ratingChamp"></select></label>
+      <label>Our comfort 0 to 5 <input id="ratingUs" type="number" min="0" max="5" step="1"></label>
+      <label>Their comfort 0 to 5 <input id="ratingOpp" type="number" min="0" max="5" step="1"></label>
+      <label>Tendency percent <input id="ratingTendency" type="number" min="0" max="100" step="1"></label>
+      <button id="ratingApply" class="btn primary" type="button">Apply ratings</button>
+      <button id="ratingReset" class="btn ghost" type="button">Reset to sample data</button>
+    </div>
+    <p id="ratingNote" class="muted" role="status"></p>
+    <div class="controls coach-controls">
+      <label>Import series JSON <input id="importFile" type="file" accept="application/json,.json"></label>
+      <button id="clearSaved" class="btn ghost" type="button">Clear saved series</button>
+    </div>
+    <p id="saveNote" class="muted" role="status">This series autosaves in this browser as you draft.</p>
+  </section>
+
+  <section id="brief" class="panel">
+    <div class="panel-head">
+      <h2><svg><use href="#i-brief"/></svg> Coach brief</h2>
+      <div class="controls">
+        <button id="copyBtn" class="btn ghost" type="button">Copy brief</button>
+        <button id="exportBtn" class="btn ghost" type="button">Export series JSON</button>
+      </div>
+    </div>
+    <pre id="briefText" class="brief"></pre>
+    <p id="copyNote" class="muted" role="status"></p>
+  </section>
+
+  <section id="depth" class="panel depth-panel">
+    <div class="panel-head"><h2>Ban targets, risk map, Fearless modes</h2></div>
+    <p class="depth-lede">The depth page a coach opens between games. Which ban hurts their thinnest pool most, which role breaks first if the series runs long, and what changes if your league runs soft Fearless instead of the pro hard rule. Sample ratings throughout, reasons printed, no win rate anywhere.</p>
+    <div class="depth-grid">
+      <article class="depth-card">
+        <h3>Ban target board</h3>
+        <div id="banBoard"></div>
+      </article>
+      <article class="depth-card">
+        <h3>Hard versus soft Fearless</h3>
+        <div class="mode-toggle" role="group" aria-label="Fearless mode">
+          <button type="button" id="modeHard" class="mode-btn active">Hard, pro rule</button>
+          <button type="button" id="modeSoft" class="mode-btn">Soft, scrim rule</button>
+        </div>
+        <p id="modeNote"></p>
+        <p id="modeCounts" class="mode-counts"></p>
+      </article>
+    </div>
+    <article class="depth-card" style="margin-top:16px">
+      <h3>Series risk map</h3>
+      <div id="riskMap"></div>
+      <p class="depth-note" id="riskNote"></p>
+    </article>
+  </section>
+  <section id="method" class="panel">
+    <div class="panel-head"><h2><svg><use href="#i-shield"/></svg> Method and limits</h2></div>
+    <div class="method-grid">
+      <div>
+        <h3>How the scoring works</h3>
+        <p>Each scored option also prints a what if line: the pool depth change, any new cliff role, the draft edge move, and the top scored answer on the next step. A ban only removes a champion for one game and it returns next game, so ban what if lines say that plainly instead of pretending a ban burns a pool. The series projection stress tests the rest of the series by giving both sides their highest comfort available champion in every role. It is greedy on purpose, so the assumption is easy to argue with. Draft edge is a composition and comfort index from minus 100 to 100. It is not a win rate. No result data sits behind it.</p>
+        <p>Ban score weighs target comfort, sampled opponent pick tendency, and whether the ban pushes a role pool to cliff depth. Pick score weighs comfort, open roles, engage and frontline gaps, damage split, denial value, and a preservation cost for burning a scarce comfort pick early in the series. The three hero sliders multiply the comfort, pool pressure and save for later terms from 0% to 200%. They rescore the live step, the coach brief and the export. They never make a locked champion legal. Every point prints its reason. There is no hidden model and no win rate claim.</p>
+        <h3>Why series level</h3>
+        <p>Last round produced a strong single draft assistant. The gap this prototype attacks is the spreadsheet a coach keeps beside it: who is still playable in game 4, which pool breaks first, and what a game 1 comfort pick costs later.</p>
+      </div>
+      <div>
+        <h3>Honest limits</h3>
+        <ul>
+          <li>Prototype only. Not registered, not submitted, not deployed.</li>
+          <li>Champion ratings and opponent tendency are a labelled sample dataset of 60 champions, not live patch or GRID data. Competitors with GRID access already show real pick rates with sample sizes. This build does not claim that. The coach data panel lets a staff replace the sample with their own numbers, and a real build swaps in GRID exports.</li>
+          <li>The projection assumes greedy comfort picks and ignores bans. Real drafts answer each other, so treat it as a stress test for shallow pools, not a forecast of who picks what.</li>
+          <li>No JetBrains API or tool use is claimed. Eligibility needs the project built with at least one JetBrains tool, so the next step after registration is rebuilding and extending this in WebStorm with JetBrains Air or Junie, and keeping the evidence folder in the repo.</li>
+          <li>Registration is blocked on survey answers only DoN can give truthfully, covering JetBrains use, Air use and AI habits. Nothing has been invented for that form.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Fearless Ledger prototype for Cloud9 x JetBrains Sky's The Limit 2026, Category 2. Deadline 12 January 2027, 11:00 am Pacific Time.</p>
+</footer>
+<script type="module" src="app.js?v=20261223-fintech5"></script>
+<script src="motion.js?v=20261223-fintech5" defer></script>
+<script src="sleek-3d.js?v=20261223-fintech5" defer></script><script src="nav-variety.js" data-mech="aave" data-cta="Start planning" defer></script>
+<script src="nav-styles.js" data-style="bold" data-cta="Start planning" data-cta-href="#weights" defer></script></body>
+</html>
+
+<footer style="text-align:center;padding:24px"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer>
