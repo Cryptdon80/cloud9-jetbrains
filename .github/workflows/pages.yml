@@ -21,7 +21,7 @@ jobs:
       - name: Unzip site
         run: |
           mkdir -p _site
-          unzip -o cloud9-jetbrains-v4-20261223-192307.zip -d _site
+          unzip -o cloud9-jetbrains-v5-fintech.zip -d _site
           rm -rf _site/__MACOSX
           test -f _site/index.html
           ls -la _site
