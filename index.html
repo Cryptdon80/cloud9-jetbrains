@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-sleek="draft">
+<html lang="en" data-sleek="draft" data-mechanism="vortex">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,11 @@
 <link rel="stylesheet" href="motion.css?v=20261223-fintech5">
 <link rel="stylesheet" href="sleek-3d.css?v=20261223-fintech5"><style>:root{--sleek-accent:#38bdf8}</style><link rel="stylesheet" href="fintech.css">
 <link rel="stylesheet" href="nav-variety.css">
-</head>
+<link rel="stylesheet" href="web3.css">
+
+<link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="chainlink-nav.css"><style>:root{--cl-accent:#2b4bff;--cl-brand:#1d3fd1}</style>
+<link rel="stylesheet" href="audit-fix.css"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-ledger" viewBox="0 0 24 24"><path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -22,7 +26,7 @@
 </svg>
 
 <header class="topbar">
-  <a class="brand" href="#top"><span>Fearless Ledger</span><sup>FL</sup></a>
+  <a class="brand" href="#top"><svg width="30" height="30" aria-hidden="true"><use href="#i-ledger"/></svg><span>Fearless Ledger</span></a>
   <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
     <span class="line"></span><span class="line"></span><span class="line"></span>
   </button>
@@ -232,6 +236,6 @@
 </footer>
 <script type="module" src="app.js?v=20261223-fintech5"></script>
 <script src="motion.js?v=20261223-fintech5" defer></script>
-<script src="sleek-3d.js?v=20261223-fintech5" defer></script><script src="nav-variety.js" data-mech="stripe" data-cta="Draft series" defer></script>
-</body>
+<script src="sleek-3d.js?v=20261223-fintech5" defer></script><script src="nav-variety.js" data-mech="aave" data-cta="Start planning" defer></script>
+<script src="chainlink-nav.js" defer></script><script src="audit-fix.js" defer></script></body>
 </html>

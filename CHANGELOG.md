@@ -44,3 +44,4 @@ Fearless lock, pool cliffs, composition reading, coach brief, JSON export.
 - Depth page in the hamburger menu, words with arrows, lines closed and
   X open. Palette stays blue, purple and pink. No orange.
 - Tests up to 27. Sample ratings still labelled, nothing submitted.
+- 2026-12-23: Chainlink-style white panel navigation. Brand left, search and X right, accordion rows with hairline dividers and chevrons (one open at a time), plain last row, twin bottom CTAs pinned (solid plus outline), search filters menu links. Mechanism only, no copied branding. Knotwise panel is white, not green, and white mode stays default.
