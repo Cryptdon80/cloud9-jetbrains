@@ -18,18 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip site
+      - name: Unzip newest mechanism site only
         run: |
           mkdir -p _site
-          unzip -o cloud9-jetbrains-v5-fintech.zip -d _site
-          if [ -f fearless-ledger-super-cycle.zip ]; then unzip -o fearless-ledger-super-cycle.zip -d _site; fi
-          if [ -f fearless-sleek3d.zip ]; then unzip -o fearless-sleek3d.zip -d _site; fi
-          if [ -f fearless-nav-styles.zip ]; then mkdir -p _nav; unzip -o fearless-nav-styles.zip -d _nav; rm -rf _nav/__MACOSX; if [ ! -f _nav/index.html ]; then inner=$(find _nav -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then cp -a "$(dirname "$inner")"/. _nav/; fi; fi; cp -a _nav/. _site/; rm -rf _nav; fi
+          if [ -f fearless-mechanism.zip ]; then unzip -o fearless-mechanism.zip -d _site; else unzip -o fearless-sleek3d.zip -d _site; fi
           rm -rf _site/__MACOSX
-          if [ ! -f _site/index.html ]; then inner=$(find _site -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then cp -a "$(dirname "$inner")"/. _site/; fi; fi
+          if [ ! -f _site/index.html ]; then inner=$(find _site -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then d=$(dirname "$inner"); cp -a "$d"/. _site/; fi; fi
           test -f _site/index.html
-          if ! grep -q 'stillj046@gmail.com' _site/index.html; then perl -0777 -i -pe 's{</body>}{<footer style="padding:24px;text-align:center;font:14px system-ui,sans-serif"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer></body>}i' _site/index.html; fi
-          if ! grep -q 'stillj046@gmail.com' _site/index.html; then printf '<footer style="padding:24px;text-align:center;font:14px system-ui,sans-serif"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer>' >> _site/index.html; fi
+          if ! grep -q 'stillj046@gmail.com' _site/index.html; then printf '<footer style="padding:24px;text-align:center"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer>' >> _site/index.html; fi
           grep -q 'stillj046@gmail.com' _site/index.html
           ls -la _site
       - uses: actions/configure-pages@v5
