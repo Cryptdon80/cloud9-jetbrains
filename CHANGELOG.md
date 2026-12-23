@@ -45,3 +45,6 @@ Fearless lock, pool cliffs, composition reading, coach brief, JSON export.
   X open. Palette stays blue, purple and pink. No orange.
 - Tests up to 27. Sample ratings still labelled, nothing submitted.
 - 2026-12-23: Chainlink-style white panel navigation. Brand left, search and X right, accordion rows with hairline dividers and chevrons (one open at a time), plain last row, twin bottom CTAs pinned (solid plus outline), search filters menu links. Mechanism only, no copied branding. Knotwise panel is white, not green, and white mode stays default.
+- 2026-12-24: Menu close fix. Panel moved to body level so fixed positioning
+  is no longer trapped inside the blurred sticky header at the document top,
+  html overflow clip removed, every menu link closes before the jump.
