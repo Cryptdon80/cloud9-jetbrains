@@ -21,7 +21,7 @@ jobs:
       - name: Unzip site
         run: |
           mkdir -p _site
-          unzip -o cloud9-jetbrains-typefield.zip -d _site
+          unzip -o cloud9-jetbrains-cloud9-blue.zip -d _site
           rm -rf _site/__MACOSX
           test -f _site/index.html
           ls -la _site
