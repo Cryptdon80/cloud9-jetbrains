@@ -18,15 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip newest mechanism site only
+      - name: Unzip Fearless Chainlink white panel site only
         run: |
           mkdir -p _site
-          if [ -f fearless-mechanism.zip ]; then unzip -o fearless-mechanism.zip -d _site; else unzip -o fearless-sleek3d.zip -d _site; fi
+          unzip -o fearless-chainlink-white.zip -d _site
           rm -rf _site/__MACOSX
-          if [ ! -f _site/index.html ]; then inner=$(find _site -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then d=$(dirname "$inner"); cp -a "$d"/. _site/; fi; fi
+          if [ ! -f _site/index.html ]; then inner=$(find _site -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then cp -a "$(dirname "$inner")"/. _site/; fi; fi
           test -f _site/index.html
-          if ! grep -q 'stillj046@gmail.com' _site/index.html; then printf '<footer style="padding:24px;text-align:center"><a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a></footer>' >> _site/index.html; fi
           grep -q 'stillj046@gmail.com' _site/index.html
+          grep -q 'mail.google.com' _site/index.html
           ls -la _site
       - uses: actions/configure-pages@v5
         with:
