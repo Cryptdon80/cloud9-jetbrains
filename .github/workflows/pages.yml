@@ -18,13 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip site
+      - name: Unzip newest site only
         run: |
           mkdir -p _site
-          unzip -o cloud9-jetbrains-v5-fintech.zip -d _site
-          if [ -f fearless-motion.zip ]; then unzip -o fearless-motion.zip -d _site; fi
-          if [ -f fearless-sleek3d.zip ]; then unzip -o fearless-sleek3d.zip -d _site; fi
+          unzip -o fearless-ledger-super-cycle.zip -d _site
           rm -rf _site/__MACOSX
+          if [ ! -f _site/index.html ]; then inner=$(find _site -mindepth 2 -maxdepth 3 -name index.html | head -n 1); if [ -n "$inner" ]; then cp -a "$(dirname "$inner")"/. _site/; fi; fi
           test -f _site/index.html
           ls -la _site
       - uses: actions/configure-pages@v5
