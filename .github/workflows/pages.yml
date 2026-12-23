@@ -22,6 +22,7 @@ jobs:
         run: |
           mkdir -p _site
           unzip -o cloud9-jetbrains-v5-fintech.zip -d _site
+          if [ -f fearless-sleek3d.zip ]; then unzip -o fearless-sleek3d.zip -d _site; fi
           rm -rf _site/__MACOSX
           test -f _site/index.html
           ls -la _site
