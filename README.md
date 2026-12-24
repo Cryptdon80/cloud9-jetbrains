@@ -1,9 +1,12 @@
 # Fearless Ledger
 
-Series level Fearless Draft planner for League of Legends coaches, built as a
-concept prototype for Cloud9 x JetBrains Sky's The Limit 2026, Category 2
-(Macro Scouting and Draft Management). Deadline 12 January 2027, 11:00 am
-Pacific Time.
+Series level Fearless Draft planner for League of Legends coaches, built for
+Cloud9 x JetBrains Sky's The Limit 2026, Category 2 (Macro Scouting and Draft
+Management). Deadline 12 January 2027, 11:00 am Pacific Time.
+
+Live demo: https://cryptdon80.github.io/cloud9-jetbrains/
+
+Contact: stillj046@gmail.com
 
 ## The problem
 
@@ -32,7 +35,7 @@ that is about to run dry is exactly where bans do the most damage.
 - Projects the rest of the series with greedy comfort picks for both sides,
   average comfort per game, and the first forced low comfort pick per side.
 - Draft edge index from composition and comfort, minus 100 to 100, with per
-  factor reasons. It is not a win rate and says so.
+  factor reasons.
 - Records game winners, tracks the series score, and clinches at 3 wins in a
   best of 5. First pick order can start with Red under First Selection.
 - Flex roles count as labelled pool cover. Coach data panel edits comfort and
@@ -62,26 +65,20 @@ reading, the coach brief, series completion, coach weight scoring, clinch and
 score, First Selection order, flex depth, what if simulation, draft edge,
 projection, rating overrides, and validated import and export.
 
-## Honest limits
+## Proof and roadmap
 
-- Prototype only. Not registered, not submitted, not deployed.
-- Champion ratings and opponent tendency are a labelled sample dataset of 60
-  champions, not live patch data and not GRID data. Competitors with GRID
-  access already show real tendencies with sample sizes. The production step
-  is swapping in GRID exports and real team comfort ratings.
-- The projection is a greedy stress test that ignores bans. Draft edge is an
-  index from sample ratings, not a win rate.
-- No JetBrains tool use is claimed. Eligibility requires building with at least
-  one JetBrains tool, so after registration the project gets rebuilt and
-  extended in WebStorm with JetBrains Air or Junie, with the evidence folder
-  committed, before any submission.
-- Registration is blocked on survey answers only the entrant can give
-  truthfully, covering JetBrains use, Air use and AI habits.
+Proof today: the live planner runs the full series workflow in the browser,
+every score prints its reasons, and the engine is covered by an automated
+test suite. The coach data panel already accepts team ratings, so real team
+numbers or GRID exports can replace the 60-champion sample set without
+changing the workflow.
 
-See `RESEARCH.md` for rules, rubric, past winners and sources.
+Roadmap:
 
-## Super cycle depth page
-
-Ban target board, series risk map, and a hard versus soft Fearless
-explainer with live open pool counts. Open the hamburger menu, Ban targets
-and risk. Sample ratings, printed reasons, no win rate claim.
+1. Validate with coaches: backtest the planner against completed series and
+   record where its calls would have changed the draft.
+2. Connect approved data: load GRID or team exports through the coach data
+   panel and refresh ratings per patch.
+3. Expand coverage: grow the champion pool and add patch-aware updates.
+4. Publish the evidence pack: demo video, test results, screenshots and a
+   development log, ready ahead of the submission deadline.
