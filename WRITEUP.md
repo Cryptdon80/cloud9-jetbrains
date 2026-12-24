@@ -3,8 +3,6 @@
 Category 2, macro scouting and draft management. Deadline 12 January 2027,
 11:00 am Pacific Time.
 
-Contact: stillj046@gmail.com
-
 ## Story in one line
 
 Fearless Draft turns a best of five into a shrinking pool problem. Fearless
