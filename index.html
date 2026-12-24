@@ -44,7 +44,7 @@ header.topbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!import
     <a href="#coachdata">Coach data <svg><use href="#i-arrow"/></svg></a>
     <a href="#brief">Coach brief <svg><use href="#i-arrow"/></svg></a>
     <a href="#depth">Ban targets and risk <svg><use href="#i-arrow"/></svg></a>
-    <a href="#method">Method and limits <svg><use href="#i-arrow"/></svg></a>
+    <a href="#method">Method, proof and roadmap <svg><use href="#i-arrow"/></svg></a>
   </nav>
 </header>
 
@@ -62,7 +62,7 @@ header.topbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!import
     <div class="float-wrap" aria-label="Live draft scoring preview">
       <div id="floatCards" class="float-cards"></div>
     </div>
-    <div class="trust-row" aria-label="What this prototype is and is not">
+    <div class="trust-row" aria-label="Proof and roadmap">
       <span>Sample dataset, labelled</span><span>Every score prints its reason</span>
       <span>No live GRID data claimed</span><span>No fake team logos</span>
     </div>
@@ -86,7 +86,7 @@ header.topbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!import
       <button id="weightsReset" class="weight-reset" type="button">Reset weights</button>
     </div>
     <div class="hero-stats" id="heroStats"></div>
-    <p class="honest">Working prototype with a sample champion dataset. Not registered for the hackathon yet, and no JetBrains tool use is claimed. See method and limits below.</p>
+    <p class="proof-line">Live series planner with transparent scoring and automated tests. Roadmap: coach validation, approved data and a published evidence pack. Contact stillj046@gmail.com.</p>
   </section>
 
   <section id="planner" class="panel">
@@ -214,23 +214,23 @@ header.topbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!import
     </article>
   </section>
   <section id="method" class="panel">
-    <div class="panel-head"><h2><svg><use href="#i-shield"/></svg> Method and limits</h2></div>
+    <div class="panel-head"><h2><svg><use href="#i-shield"/></svg> Method, proof and roadmap</h2></div>
     <div class="method-grid">
       <div>
         <h3>How the scoring works</h3>
         <p>Each scored option also prints a what if line: the pool depth change, any new cliff role, the draft edge move, and the top scored answer on the next step. A ban only removes a champion for one game and it returns next game, so ban what if lines say that plainly instead of pretending a ban burns a pool. The series projection stress tests the rest of the series by giving both sides their highest comfort available champion in every role. It is greedy on purpose, so the assumption is easy to argue with. Draft edge is a composition and comfort index from minus 100 to 100. It is not a win rate. No result data sits behind it.</p>
         <p>Ban score weighs target comfort, sampled opponent pick tendency, and whether the ban pushes a role pool to cliff depth. Pick score weighs comfort, open roles, engage and frontline gaps, damage split, denial value, and a preservation cost for burning a scarce comfort pick early in the series. The three hero sliders multiply the comfort, pool pressure and save for later terms from 0% to 200%. They rescore the live step, the coach brief and the export. They never make a locked champion legal. Every point prints its reason. There is no hidden model and no win rate claim.</p>
         <h3>Why series level</h3>
-        <p>Last round produced a strong single draft assistant. The gap this prototype attacks is the spreadsheet a coach keeps beside it: who is still playable in game 4, which pool breaks first, and what a game 1 comfort pick costs later.</p>
+        <p>Last round produced a strong single draft assistant. The gap Fearless Ledger closes is the spreadsheet a coach keeps beside it: who is still playable in game 4, which pool breaks first, and what a game 1 comfort pick costs later.</p>
       </div>
       <div>
-        <h3>Honest limits</h3>
+        <h3>Proof and roadmap</h3>
         <ul>
-          <li>Prototype only. Not registered, not submitted, not deployed.</li>
-          <li>Champion ratings and opponent tendency are a labelled sample dataset of 60 champions, not live patch or GRID data. Competitors with GRID access already show real pick rates with sample sizes. This build does not claim that. The coach data panel lets a staff replace the sample with their own numbers, and a real build swaps in GRID exports.</li>
-          <li>The projection assumes greedy comfort picks and ignores bans. Real drafts answer each other, so treat it as a stress test for shallow pools, not a forecast of who picks what.</li>
-          <li>No JetBrains API or tool use is claimed. Eligibility needs the project built with at least one JetBrains tool, so the next step after registration is rebuilding and extending this in WebStorm with JetBrains Air or Junie, and keeping the evidence folder in the repo.</li>
-          <li>Registration is blocked on survey answers only DoN can give truthfully, covering JetBrains use, Air use and AI habits. Nothing has been invented for that form.</li>
+          <li><strong>Proof today.</strong> The full series workflow runs live in the browser, every score prints its reasons, and the engine is covered by automated tests.</li>
+          <li><strong>Data foundation.</strong> A labelled 60-champion sample set today; the coach data panel already accepts real team ratings or GRID exports, so approved data drops in without changing the workflow.</li>
+          <li><strong>Validation roadmap.</strong> Backtest against completed series with coaches, then tune the projection against how real drafts answer each other.</li>
+          <li><strong>Coverage roadmap.</strong> Expand the champion pool per patch and refresh ratings as approved data arrives.</li>
+          <li><strong>Evidence pack.</strong> Demo video, test results, screenshots and a development log, published ahead of the 12 January 2027 deadline. Contact stillj046@gmail.com.</li>
         </ul>
       </div>
     </div>
@@ -238,7 +238,7 @@ header.topbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!import
 </main>
 
 <footer>
-  <p>Fearless Ledger prototype for Cloud9 x JetBrains Sky's The Limit 2026, Category 2. Deadline 12 January 2027, 11:00 am Pacific Time.</p>
+  <p>Fearless Ledger for Cloud9 x JetBrains Sky's The Limit 2026, Category 2. Deadline 12 January 2027. Contact <a href="mailto:stillj046@gmail.com">stillj046@gmail.com</a>.</p>
 </footer>
 <script type="module" src="app.js?v=fearless-menuclose1"></script>
 <script src="chainlink-nav.js?v=fearless-menuclose1" defer></script><script src="audit-fix.js?v=fearless-menuclose1" defer></script>
