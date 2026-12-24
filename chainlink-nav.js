@@ -8,14 +8,14 @@
       groups:[['Learn',[['Try the coach card','#try'],['Lessons and mastery','#lessons']]],
               ['Glasses',[['Why glasses','#why'],['Lens Studio build plan','#build']]],
               ['Proof',[['Proof, sample, not yet','#proof'],['Rope maths and review','#depth']]]],
-      plain:['Honest limits','#limits'],
+      plain:['Proof and roadmap','#limits'],
       ctas:[['Try the coach','#try'],['See the Lens plan','#build']]},
     fearless:{brand:'Fearless Ledger',mark:'<svg class="fl-logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="flGradPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00aeef"/><stop offset=".55" stop-color="#2b4bff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#flGradPanel)"/><path d="M24 9l10 3.4V22c0 7-4.2 12.3-10 15-5.8-2.7-10-8-10-15v-9.6z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M18.5 19h11M18.5 24h11M18.5 29h7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
       groups:[['Scoring',[['Scoring weights','#weights'],['Ban targets and risk','#depth']]],
               ['Planner',[['Draft planner','#planner'],['Pool cliffs','#pools']]],
               ['Series',[['Series projection','#projection'],['Coach data','#coachdata']]],
               ['Coach',[['Coach brief','#brief']]]],
-      plain:['Method and limits','#method'],
+      plain:['Method, proof and roadmap','#method'],
       ctas:[['Start planning','#weights'],['Read the method','#method']]}
   };
   var key=document.title.toLowerCase().indexOf('knotwise')>-1?'knot':'fearless';
