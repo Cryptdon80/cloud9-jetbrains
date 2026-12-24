@@ -6,8 +6,6 @@ Management). Deadline 12 January 2027, 11:00 am Pacific Time.
 
 Live demo: https://cryptdon80.github.io/cloud9-jetbrains/
 
-Contact: stillj046@gmail.com
-
 ## The problem
 
 Fearless Draft removes every picked champion from the rest of a series. Coaches
