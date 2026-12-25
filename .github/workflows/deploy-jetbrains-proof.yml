@@ -1,0 +1,17 @@
+name: Deploy JetBrains proof
+on:
+  push:
+    paths: [fearless-jetbrains-proof.zip]
+permissions: {contents: write}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o fearless-jetbrains-proof.zip
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'Deploy Fearless JetBrains proof' || exit 0
+          git push
