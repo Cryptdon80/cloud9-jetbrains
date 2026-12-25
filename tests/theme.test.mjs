@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const css = readFileSync(new URL("../theme.css", import.meta.url), "utf8");
 const js = readFileSync(new URL("../theme.js", import.meta.url), "utf8");
+const navCss = readFileSync(new URL("../navfix.css", import.meta.url), "utf8");
 
 let passed = 0;
 const t = (name, fn) => { fn(); passed++; console.log("ok - " + name); };
@@ -19,6 +20,13 @@ t("single header nav with theme switch, no second links row", () => {
   assert.match(header, /icon-moon/);
   assert.match(header, /icon-sun/);
   assert.match(header, /aria-label="Switch to dark mode"/);
+  const brandAt = header.indexOf('class="brand"');
+  const themeAt = header.indexOf('id="themeBtn"');
+  const menuAt = header.indexOf('id="menuBtn"');
+  assert.ok(brandAt > -1 && brandAt < themeAt && themeAt < menuAt,
+    "header order must be logo, light switch, burger rightmost");
+  assert.match(navCss, /\.theme-btn\{order:2;/);
+  assert.match(navCss, /#menuBtn\{order:3;/);
 });
 
 t("theme persists with no flash script in head", () => {

@@ -1,14 +1,30 @@
 import { CHAMPIONS, ROLES, applyAction, availableChampions, bansFor, byName, coachBrief,
   completeGame, composition, createSampleSeries, createSeries, currentStep, draftEdge,
   getRatingOverrides, parseImported, picksFor, poolForecast, projectSeries, recommend,
-  roleDepth, serializeSeries, banTargetBoard, fearlessAvailability, seriesRiskMap, setRatingOverrides, simulateAction, undoAction } from "./core.js";
+  roleDepth, serializeSeries, banTargetBoard, fearlessAvailability, seriesRiskMap, setRatingOverrides, simulateAction, undoAction,
+  allRolePoolDepth, opponentModel, comfortWeightingGuide, boardSummary, encodeShareToken, decodeShareToken } from "./core.js";
 
 const $ = (id) => document.getElementById(id);
 let state = createSampleSeries();
 let ourSide = "Blue";
 const SAVE_KEY = "fearless-ledger-v4";
+var shareLoadNote = "";
 try {
-  const saved = localStorage.getItem(SAVE_KEY);
+  const shareMatch = location.hash.match(/[#&]board=([A-Za-z0-9_-]+)/);
+  if (shareMatch) {
+    const shared = decodeShareToken(shareMatch[1]);
+    if (shared.state) {
+      state = shared.state; ourSide = shared.ourSide;
+      setRatingOverrides(shared.ratingOverrides);
+      var restoredWeights = shared.weights;
+      shareLoadNote = "Board loaded from the share link. This exact series, side, weights and rating edits came with the link.";
+    } else {
+      shareLoadNote = "Share link not loaded. " + shared.error + " Showing the saved or sample board instead.";
+    }
+  }
+} catch { shareLoadNote = "Share link could not be read. Showing the saved or sample board instead."; }
+try {
+  const saved = shareLoadNote.startsWith("Board loaded") ? null : localStorage.getItem(SAVE_KEY);
   if (saved) {
     const restored = parseImported(saved);
     if (restored.state) {
@@ -160,6 +176,7 @@ function render() {
     </div>`).join("");
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(serializeSeries(state, ourSide, weights))); } catch { /* ignore */ }
   $("briefText").textContent = coachBrief(state, ourSide, weights);
+  renderReview();
 }
 
 $("roleFilters").innerHTML = ["All", ...ROLES].map(r =>
@@ -298,3 +315,99 @@ syncWeights();
   setInterval(()=>{const s=JSON.stringify([state.locked,state.draft,state.game,ourSide]);
     if(s!==sig){sig=s;draw();}},700);
 })();
+
+
+// Review fixes render. All role depth, opponent model, comfort guide, share.
+function shareUrl() {
+  const token = encodeShareToken(state, ourSide, weights);
+  return location.href.split("#")[0] + "#board=" + token;
+}
+function renderReview() {
+  const depth = allRolePoolDepth(state);
+  $("allRolesRule").textContent = depth.rule + " Games left: " + depth.gamesLeft +
+    ". Every playable champion is listed, nothing is truncated. Flex cover is slack, because one champion fills one role in a game.";
+  const thinnest = [...depth.roles].sort((a,b)=> Math.min(a.us.spare,a.opp.spare)-Math.min(b.us.spare,b.opp.spare))[0];
+  $("allRolesVerdict").textContent = thinnest
+    ? "Thinnest spare cover sits at " + thinnest.role + ": us " + thinnest.us.depth +
+      " playable, them " + thinnest.opp.depth + ", with " + depth.gamesLeft + " games left."
+    : "";
+  const sideHtml = (label, d) => `<div class="role-side">
+    <div class="role-side-head"><span>${label}</span><span class="status ${d.status}">${d.depth} playable, ${d.status}</span></div>
+    <div class="chip-row">${d.champions.length ? d.champions.map(c =>
+      `<span class="pool-chip ${c.kind}">${c.name} <b>${c.comfort}/5</b>${c.kind === "flex" ? " flex from " + c.primaryRole : ""}</span>`).join("")
+      : `<span class="pool-chip">No playable option left</span>`}</div>
+    <p class="role-meta">${d.primaryDepth} primary plus ${d.flexDepth} flex. Spare over games left: ${d.spare}. ${d.belowThreshold} available below the comfort 3 line.</p>
+  </div>`;
+  $("allRolesBody").innerHTML = depth.roles.map(r => `<article class="role-card">
+    <div class="role-head"><h3>${r.role}</h3><span class="depth-edge">${r.depthEdge > 0 ? "Us +" + r.depthEdge : r.depthEdge < 0 ? "Them +" + Math.abs(r.depthEdge) : "Level"}</span></div>
+    ${sideHtml("Our pool", r.us)}
+    ${sideHtml("Opponent pool", r.opp)}
+    <p class="role-meta">${r.verdict}${r.lockedInRole.length ? " Fearless locked here: " + r.lockedInRole.join(", ") + "." : " Nothing Fearless locked here yet."}</p>
+  </article>`).join("");
+
+  const model = opponentModel(state, ourSide, weights);
+  $("oppBasis").textContent = model.basis + " Opponent side: " + model.oppSide + ".";
+  $("oppNext").textContent = model.nextStep
+    ? "Next step " + model.nextStep.step + " of 20 is a " + model.nextStep.side + " " +
+      model.nextStep.type.toLowerCase() + " (" + model.nextStep.acting + " act). The lists below read that step from their side."
+    : "Draft complete. The model below reads the next game from their remaining pools.";
+  $("oppThreats").innerHTML = model.threatsByRole.map(t => `<article class="review-card">
+    <h3>${t.role} threats</h3>
+    <p class="role-meta">Their depth ${t.depth}, ${t.status}.</p>
+    ${t.threats.length ? t.threats.map(x => `<div class="threat-row"><b>${x.name}${x.kind === "flex" ? " (flex)" : ""}</b>
+      <span>Threat ${x.threat}</span><small>Comfort ${x.comfort}/5, sample tendency ${x.tendency}%</small></div>`).join("")
+      : `<p class="muted">No playable threat left in this role.</p>`}
+  </article>`).join("");
+  const modelRows = (rows) => rows.map((x,i) => `<div class="model-row">
+    <b>${i+1}. ${x.name}</b><span>${x.role} · score ${x.score}</span>
+    <small>${x.reasons.join(". ")}.</small></div>`).join("");
+  $("oppLikelyPicks").innerHTML = modelRows(model.likelyPicks);
+  $("oppLikelyBans").innerHTML = modelRows(model.likelyBansAgainstUs) +
+    `<p class="role-meta">Ranked on our comfort and pool pain. Tendency tracks opponent picks, so it is not reused here.</p>`;
+  $("oppShape").innerHTML =
+    (model.pressurePoints.length
+      ? model.pressurePoints.map(x => `<div class="model-row"><b>${x.role}</b><span>${x.status}, depth ${x.depth}</span><small>${x.gamesLeft} games left. Ban into this pool.</small></div>`).join("")
+      : `<p class="muted">No opponent role is thin or at cliff depth yet. Their pools cover the games left on current ratings.</p>`) +
+    `<p class="role-meta">Remaining comfort 4 or better pool: ${model.poolShape.count} champions. Engage ${model.poolShape.engage}, crowd control ${model.poolShape.cc}, frontline ${model.poolShape.frontline}, early ${model.poolShape.early}, late ${model.poolShape.late}, ${model.poolShape.adShare}% physical. ${model.poolShape.note}</p>`;
+
+  const guide = comfortWeightingGuide(state, ourSide, weights);
+  $("comfortScale").innerHTML = guide.scale.map(x =>
+    `<div class="scale-row"><b>${x.value}</b><span>${x.meaning}</span></div>`).join("");
+  $("comfortFormulas").innerHTML = `<ul class="formula-list">${guide.formulas.map(f => `<li>${f}</li>`).join("")}</ul>
+    <p class="role-meta">Sliders now: comfort ${Math.round(guide.weights.comfort*100)}%, pool pressure ${Math.round(guide.weights.pool*100)}%, save for later ${Math.round(guide.weights.preservation*100)}%.</p>`;
+  const e = guide.workedExample;
+  $("comfortExample").innerHTML = e
+    ? `<div class="model-row"><b>Top ${e.type.toLowerCase()}: ${e.name} (${e.side})</b>
+       <span>Comfort ${e.comfort}/5 times ${e.perPoint} = ${e.basePoints} points</span>
+       <small>Comfort slider weights that term to ${e.weightedPoints} points. Total score ${e.totalScore} after every other term. ${e.reasons.join(". ")}.</small></div>
+       <p class="role-meta">Move the comfort slider in the hero and watch this example and the scored options rescore together.</p>`
+    : `<p class="muted">Draft complete. Lock the game and the next step gets a worked example.</p>`;
+  $("comfortTable").innerHTML = `<table class="comfort-table"><thead><tr>
+    <th>Comfort slider</th><th>Ban term, comfort 5</th><th>Pick term, comfort 5</th>
+    <th>Ban term, comfort 3</th><th>Pick term, comfort 3</th></tr></thead><tbody>
+    ${guide.sliderTable.map(r => `<tr><td>${r.slider}</td><td>${r.banComfort5}</td><td>${r.pickComfort5}</td><td>${r.banComfort3}</td><td>${r.pickComfort3}</td></tr>`).join("")}
+    </tbody></table>`;
+
+  $("shareLink").value = shareUrl();
+  $("boardSummary").textContent = boardSummary(state, ourSide, weights);
+  if (shareLoadNote && !$("shareNote").textContent) $("shareNote").textContent = shareLoadNote;
+}
+$("copyLinkBtn").addEventListener("click", async () => {
+  const url = shareUrl();
+  $("shareLink").value = url;
+  try { history.replaceState(null, "", url); } catch { /* file preview */ }
+  try { await navigator.clipboard.writeText(url); $("shareNote").textContent = "Share link copied. It opens this exact board."; }
+  catch { $("shareLink").select(); $("shareNote").textContent = "Copy blocked by the browser. The link is selected, copy it manually."; }
+});
+$("copySummaryBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(boardSummary(state, ourSide, weights)); $("shareNote").textContent = "Board summary copied as plain text."; }
+  catch { $("shareNote").textContent = "Copy blocked by the browser. Select the summary text below manually."; }
+});
+$("exportSummaryBtn").addEventListener("click", () => {
+  const blob = new Blob([boardSummary(state, ourSide, weights)], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "fearless-ledger-board-summary.txt"; a.click();
+  URL.revokeObjectURL(a.href);
+  $("shareNote").textContent = "Board summary exported as a text file.";
+});
+renderReview();

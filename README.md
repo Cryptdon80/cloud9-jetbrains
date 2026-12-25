@@ -37,6 +37,20 @@ that is about to run dry is exactly where bans do the most damage.
   best of 5. First pick order can start with Red under First Selection.
 - Flex roles count as labelled pool cover. Coach data panel edits comfort and
   tendency per champion, autosaves locally, and imports validated JSON.
+- All role pool depth view: Top, Jungle, Mid, ADC and Support for both sides,
+  every playable champion listed with comfort, flex cover labelled, spare cover
+  over games left, and Fearless locks per role.
+- Opponent modelling panel: threat ranking per role (comfort times 10 plus
+  tendency times 0.5), likely opponent picks, likely bans against us, pressure
+  points, and the shape of their remaining comfort pool. Coach rating edits
+  rescore the model.
+- Comfort weighting explained on the page: the 0 to 5 scale, ban and pick
+  formulas, a slider table from 0% to 200%, and a live worked example that
+  rescores with the hero sliders.
+- Shareable board: copy a share link that carries the full series, side,
+  weights and rating edits in the link and restores the exact board on open,
+  plus copy or export a plain text board summary with every role pool, the
+  opponent model and the comfort maths.
 - Generates a copyable coach brief and exports the series as JSON.
 - Opens on a game 2 sample so the Fearless lock is visible immediately.
 
@@ -54,9 +68,11 @@ Then visit http://localhost:8000
 
 ```sh
 node tests/core.test.mjs
+node tests/theme.test.mjs
+node tests/reviewfix.test.mjs
 ```
 
-24 tests cover draft order, duplicate rejection, undo, game locking, Fearless
+36 tests cover draft order, duplicate rejection, undo, game locking, Fearless
 lock versus returning bans, recommendation safety, cliff depth, composition
 reading, the coach brief, series completion, coach weight scoring, clinch and
 score, First Selection order, flex depth, what if simulation, draft edge,

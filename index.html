@@ -11,7 +11,8 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="audit-fix.css?v=fearless-burger1">
 <link rel="stylesheet" href="theme.css?v=lightswitch20261225">
-<link rel="stylesheet" href="navfix.css?v=navfix20261225"></head>
+<link rel="stylesheet" href="navfix.css?v=navfix2-20261225">
+<link rel="stylesheet" href="reviewfix.css?v=reviewfix20261225"></head>
 <body data-nav="single">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-ledger" viewBox="0 0 24 24"><path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -25,6 +26,10 @@
 
 <header class="topbar">
   <a class="brand" href="#top" aria-label="Fearless Ledger home"><svg class="fl-logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="flGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00aeef"/><stop offset=".55" stop-color="#2b4bff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#flGrad)"/><path d="M24 9l10 3.4V22c0 7-4.2 12.3-10 15-5.8-2.7-10-8-10-15v-9.6z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M18.5 19h11M18.5 24h11M18.5 29h7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span class="brand-word">Fearless <em>Ledger</em></span></a>
+  <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
+  </button>
   <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
     <span class="line"></span><span class="line"></span><span class="line"></span>
   </button>
@@ -32,6 +37,10 @@
     <a href="#weights"><span class="menu-ico"><svg><use href="#i-depth"/></svg></span><span>Scoring weights</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
     <a href="#planner"><span class="menu-ico"><svg><use href="#i-ledger"/></svg></span><span>Draft planner</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
     <a href="#pools"><span class="menu-ico"><svg><use href="#i-shield"/></svg></span><span>Pool cliffs</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
+    <a href="#allroles"><span class="menu-ico"><svg><use href="#i-depth"/></svg></span><span>All role pool depth</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
+    <a href="#opponent"><span class="menu-ico"><svg><use href="#i-target"/></svg></span><span>Opponent model</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
+    <a href="#comfort"><span class="menu-ico"><svg><use href="#i-brief"/></svg></span><span>Comfort weighting</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
+    <a href="#share"><span class="menu-ico"><svg><use href="#i-arrow"/></svg></span><span>Share this board</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
     <a href="#projection"><span class="menu-ico"><svg><use href="#i-arrow"/></svg></span><span>Series projection</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
     <a href="#coachdata"><span class="menu-ico"><svg><use href="#i-target"/></svg></span><span>Coach data</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
     <a href="#brief"><span class="menu-ico"><svg><use href="#i-brief"/></svg></span><span>Coach brief</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
@@ -39,10 +48,6 @@
     <a href="#jetbrains-proof"><span class="menu-ico"><svg><use href="#i-shield"/></svg></span><span>JetBrains proof</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
     <a href="#method"><span class="menu-ico"><svg><use href="#i-ledger"/></svg></span><span>Method and limits</span><svg class="menu-arrow"><use href="#i-arrow"/></svg></a>
   </nav>
-  <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
-    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
-    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
-  </button>
 </header>
 
 <main id="top">
@@ -128,6 +133,54 @@
         <div id="recList"></div>
       </aside>
     </div>
+  </section>
+
+
+  <section id="allroles" class="panel review-panel">
+    <div class="panel-head"><h2><svg><use href="#i-depth"/></svg> All role pool depth</h2></div>
+    <p class="muted" id="allRolesRule"></p>
+    <p class="step-line" id="allRolesVerdict" role="status"></p>
+    <div id="allRolesBody" class="allroles-grid"></div>
+  </section>
+
+  <section id="opponent" class="panel review-panel">
+    <div class="panel-head"><h2><svg><use href="#i-target"/></svg> Opponent modelling</h2></div>
+    <p class="muted" id="oppBasis"></p>
+    <p class="step-line" id="oppNext" role="status"></p>
+    <div id="oppThreats" class="opp-grid"></div>
+    <div class="opp-cols">
+      <article class="review-card"><h3>Likely opponent picks</h3><div id="oppLikelyPicks"></div></article>
+      <article class="review-card"><h3>Likely bans against us</h3><div id="oppLikelyBans"></div></article>
+      <article class="review-card"><h3>Pressure points and pool shape</h3><div id="oppShape"></div></article>
+    </div>
+  </section>
+
+  <section id="comfort" class="panel review-panel">
+    <div class="panel-head"><h2><svg><use href="#i-brief"/></svg> Comfort weighting, explained</h2></div>
+    <p class="muted">Comfort is a 0 to 5 coach rating per champion, per side. It feeds pool depth, ban value, pick value and denial value. The hero slider multiplies only the comfort term. Move it and the worked example below rescores with the board.</p>
+    <div class="opp-cols">
+      <article class="review-card"><h3>What each comfort number means</h3><div id="comfortScale"></div></article>
+      <article class="review-card"><h3>The formulas</h3><div id="comfortFormulas"></div></article>
+      <article class="review-card"><h3>Worked example, live</h3><div id="comfortExample"></div></article>
+    </div>
+    <div class="review-card" style="margin-top:16px"><h3>What the slider does to a comfort term</h3><div id="comfortTable" class="comfort-table-wrap"></div></article>
+  </section>
+
+  <section id="share" class="panel review-panel">
+    <div class="panel-head">
+      <h2><svg><use href="#i-arrow"/></svg> Share this board</h2>
+      <div class="controls">
+        <button id="copyLinkBtn" class="btn primary" type="button">Copy share link</button>
+        <button id="copySummaryBtn" class="btn ghost" type="button">Copy board summary</button>
+        <button id="exportSummaryBtn" class="btn ghost" type="button">Export board summary</button>
+      </div>
+    </div>
+    <p class="muted">The share link carries the full board in the link itself: series state, our side, coach weights and rating edits. Opening it restores this exact board after the same validation as a JSON import. The summary is plain text for a coach chat or a scrim note, with every role pool, the opponent model and the comfort maths.</p>
+    <label class="share-link-label">Share link for this board
+      <input id="shareLink" type="text" readonly aria-label="Share link for this board">
+    </label>
+    <p id="shareNote" class="muted" role="status"></p>
+    <pre id="boardSummary" class="brief board-summary" aria-label="Board summary preview"></pre>
   </section>
 
   <section id="pools" class="panel">
@@ -260,5 +313,5 @@
 <script src="audit-fix.js?v=fearless-burger1" defer></script>
 <script src="menu-close-fix.js?v=menuclose1" defer></script>
 <script src="theme.js?v=lightswitch20261225" defer></script>
-<script src="navfix.js?v=navfix20261225" defer></script></body>
+<script src="navfix.js?v=navfix2-20261225" defer></script></body>
 </html>

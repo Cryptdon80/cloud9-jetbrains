@@ -1,0 +1,56 @@
+/* Review fixes 2026-12-25. All role depth, opponent model, comfort guide,
+   shareable board. Cards keep the build 3D lift. Light and dark readable. */
+.review-panel{perspective:1200px}
+.allroles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px}
+.review-card,.role-card{background:#fff;border:1px solid #e3e8ee;border-radius:20px;padding:20px;min-width:0;
+  transform-style:preserve-3d;box-shadow:0 18px 40px rgba(10,37,64,.08);
+  transition:transform .25s ease,box-shadow .25s ease}
+.review-card:hover,.role-card:hover{transform:translateY(-4px) rotateX(1.2deg) rotateY(-.6deg);
+  box-shadow:0 26px 54px rgba(10,37,64,.14)}
+.role-card h3,.review-card h3{margin:0 0 10px}
+.role-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.depth-edge{font-weight:900;color:#635bff}
+.role-side{padding:12px 0;border-top:1px solid #eef2f7}
+.role-side:first-of-type{border-top:0}
+.role-side-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:850}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pool-chip{border-radius:999px;padding:4px 10px;font-size:13px;font-weight:750;background:#e8f6ff;color:#075985}
+.pool-chip.flex{background:#efeaff;color:#4c3fd6}
+.pool-chip b{font-weight:950}
+.role-meta{color:#5b6b7f;font-size:13px;margin:8px 0 0}
+.opp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.opp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.threat-row,.model-row{padding:9px 0;border-bottom:1px solid #eef2f7;display:grid;gap:2px}
+.threat-row:last-child,.model-row:last-child{border-bottom:0}
+.threat-row span,.model-row span{color:#635bff;font-weight:800;font-size:14px}
+.threat-row small,.model-row small{color:#5b6b7f}
+.scale-row{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #eef2f7}
+.scale-row:last-child{border-bottom:0}
+.scale-row b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,#635bff,#00aeef);color:#fff}
+.formula-list{margin:0;padding-left:18px;display:grid;gap:8px}
+.comfort-table-wrap{overflow-x:auto}
+.comfort-table{border-collapse:collapse;width:100%;min-width:520px}
+.comfort-table th,.comfort-table td{padding:9px 12px;border-bottom:1px solid #eef2f7;text-align:left}
+.comfort-table th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#5b6b7f}
+.share-link-label{display:grid;gap:8px;font-weight:850;margin-top:14px}
+.share-link-label input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #d9e2ec;
+  background:#f7fbff;color:#0a2540;font:inherit;font-size:14px}
+.board-summary{max-height:420px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+html[data-theme="dark"] .review-card,html[data-theme="dark"] .role-card{background:#0d1b31;
+  border-color:rgba(125,215,255,.24);color:#f7fbff;box-shadow:0 18px 40px rgba(0,0,0,.40)}
+html[data-theme="dark"] .depth-edge{color:#7dd7ff}
+html[data-theme="dark"] .role-side{border-top-color:rgba(125,215,255,.16)}
+html[data-theme="dark"] .pool-chip{background:rgba(0,174,239,.18);color:#aee6ff}
+html[data-theme="dark"] .pool-chip.flex{background:rgba(99,91,255,.30);color:#d6d2ff}
+html[data-theme="dark"] .role-meta,html[data-theme="dark"] .threat-row small,
+html[data-theme="dark"] .model-row small{color:#a9bfd6}
+html[data-theme="dark"] .threat-row,html[data-theme="dark"] .model-row,
+html[data-theme="dark"] .scale-row{border-bottom-color:rgba(125,215,255,.16)}
+html[data-theme="dark"] .threat-row span,html[data-theme="dark"] .model-row span{color:#7dd7ff}
+html[data-theme="dark"] .comfort-table th{color:#a9bfd6}
+html[data-theme="dark"] .comfort-table th,html[data-theme="dark"] .comfort-table td{border-bottom-color:rgba(125,215,255,.16)}
+html[data-theme="dark"] .share-link-label input{background:#050d19;color:#f7fbff;border-color:rgba(125,215,255,.30)}
+@media(max-width:760px){.allroles-grid{grid-template-columns:1fr}.review-card,.role-card{padding:16px}}
+@media(prefers-reduced-motion:reduce){.review-card,.role-card{transition:none}
+  .review-card:hover,.role-card:hover{transform:none}}

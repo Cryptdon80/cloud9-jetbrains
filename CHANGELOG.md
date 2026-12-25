@@ -1,3 +1,20 @@
+## 2026-12-25 review fixes
+
+- All role pool depth view for Top, Jungle, Mid, ADC and Support, both sides,
+  every playable champion listed with comfort and flex cover labelled.
+- Opponent modelling panel: per role threats, likely opponent picks, likely
+  bans against us, pressure points and remaining comfort pool shape.
+- Comfort weighting explained: 0 to 5 scale, ban and pick formulas, slider
+  table and a live worked example tied to the hero sliders.
+- Shareable board: copy share link restoring the exact board on open, copy
+  board summary, and export board summary as plain text.
+- Single header logo, light switch before burger, JetBrains proof gallery
+  with 5 images, and the 3D card design preserved. Tests up to 36.
+
+## 2026-12-25 navfix2
+
+- Header order corrected at DoN direction: logo left, light switch, then burger rightmost. Single row, menu icons, JetBrains proof gallery and light and dark modes preserved.
+
 # Changelog
 
 ## 25 December 2026, light switch

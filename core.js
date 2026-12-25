@@ -524,3 +524,200 @@ export function draftClockPlan(secondsPerStep = 30) {
     buffer: s - Math.round(s * .6) - Math.round(s * .25),
     cue: step.type === "Ban" ? "Call the target and the reason" : "Call the pick and the role it fills" }));
 }
+
+// --- Review fixes: all role depth, opponent model, comfort guide, share ---
+// Every number below is computed from the same ratings the planner scores
+// with. Coach edits flow through rated(), so these views rescore together.
+
+export function allRolePoolDepth(state) {
+  const avail = availableChampions(state);
+  const left = gamesRemaining(state);
+  const detail = (side, role) => {
+    const key = side === "Us" ? "comfortUs" : "comfortOpp";
+    const base = roleDepth(state, side).find(d => d.role === role);
+    const champions = avail
+      .filter(c => (c.role === role || c.flex === role) && c[key] >= 3)
+      .sort((a,b)=> b[key]-a[key] || b.tendency-a.tendency || a.name.localeCompare(b.name))
+      .map(c => ({ name: c.name, comfort: c[key], tendency: c.tendency,
+        kind: c.role === role ? "primary" : "flex", primaryRole: c.role }));
+    const belowThreshold = avail
+      .filter(c => (c.role === role || c.flex === role) && c[key] < 3).length;
+    return { ...base, champions, belowThreshold, spare: base.depth - left };
+  };
+  return { gamesLeft: left,
+    rule: "Playable means comfort 3 or better. Depth counts primary options plus labelled flex cover. Cliff means depth no longer exceeds games left.",
+    roles: ROLES.map(role => {
+      const us = detail("Us", role), opp = detail("Opp", role);
+      const lockedInRole = state.locked.filter(n => {
+        const c = byName(n); return c && (c.role === role || c.flex === role);
+      });
+      return { role, us, opp, lockedInRole, depthEdge: us.depth - opp.depth,
+        verdict: us.depth > opp.depth ? "Our " + role + " pool runs deeper."
+          : opp.depth > us.depth ? "Their " + role + " pool runs deeper. Ban pressure lands here."
+          : "Pools are level at " + role + "." };
+    }) };
+}
+
+export function opponentModel(state, ourSide = "Blue", weights = DEFAULT_WEIGHTS) {
+  const w = normalizeWeights(weights);
+  const oppSide = ourSide === "Blue" ? "Red" : "Blue";
+  const avail = availableChampions(state);
+  const oppPicks = picksFor(state, oppSide);
+  const filled = new Set(oppPicks.map(c => c.role));
+  const depthUs = Object.fromEntries(roleDepth(state,"Us").map(d=>[d.role,d]));
+  const depthOpp = Object.fromEntries(roleDepth(state,"Opp").map(d=>[d.role,d]));
+  const threat = (c) => Math.round(c.comfortOpp * 10 + c.tendency * 0.5);
+  const threatsByRole = ROLES.map(role => ({
+    role, status: depthOpp[role].status, depth: depthOpp[role].depth,
+    threats: avail.filter(c => (c.role === role || c.flex === role) && c.comfortOpp >= 3)
+      .sort((a,b)=> threat(b)-threat(a) || a.name.localeCompare(b.name)).slice(0,3)
+      .map(c => ({ name: c.name, comfort: c.comfortOpp, tendency: c.tendency,
+        threat: threat(c), kind: c.role === role ? "primary" : "flex" }))
+  }));
+  const likelyPicks = avail.map(c => {
+    let score = c.comfortOpp * 7 * w.comfort + c.tendency * 0.35;
+    const reasons = ["Opponent comfort " + c.comfortOpp + "/5",
+      "Sample tendency " + c.tendency + "%"];
+    if (!filled.has(c.role)) { score += 16; reasons.push("Fills open " + c.role); }
+    else if (c.flex && !filled.has(c.flex)) { score += 8; reasons.push("Flexes to open " + c.flex); }
+    else { score -= 22; reasons.push(c.role + " already filled for them"); }
+    return { name: c.name, role: c.role, score: Math.round(score), reasons };
+  }).sort((a,b)=> b.score-a.score || a.name.localeCompare(b.name)).slice(0,5);
+  const likelyBansAgainstUs = avail.map(c => {
+    const d = depthUs[c.role];
+    let score = c.comfortUs * 6 * w.comfort;
+    const reasons = ["Our comfort " + c.comfortUs + "/5"];
+    if (d.status === "cliff") { score += 14 * w.pool; reasons.push("Our " + c.role + " pool is at cliff depth (" + d.depth + " left)"); }
+    else if (d.status === "thin") { score += 7 * w.pool; reasons.push("Our " + c.role + " pool is thin (" + d.depth + " left)"); }
+    return { name: c.name, role: c.role, score: Math.round(score), reasons };
+  }).sort((a,b)=> b.score-a.score || a.name.localeCompare(b.name)).slice(0,5);
+  const comfortPool = avail.filter(c => c.comfortOpp >= 4);
+  const shape = composition(comfortPool);
+  const pressurePoints = roleDepth(state,"Opp").filter(d => d.status !== "healthy")
+    .map(d => ({ role: d.role, status: d.status, depth: d.depth, gamesLeft: d.gamesLeft }));
+  const step = currentStep(state);
+  return { oppSide,
+    basis: "Built from the comfort and tendency ratings on this page. Edit coach data and this model rescores. Threat score is opponent comfort times 10 plus tendency times 0.5.",
+    threatsByRole, likelyPicks, likelyBansAgainstUs, pressurePoints,
+    poolShape: { count: comfortPool.length, engage: shape.engage, cc: shape.cc,
+      frontline: shape.frontline, early: shape.early, late: shape.late,
+      adShare: shape.adShare, apShare: shape.apShare,
+      note: "Shape of their remaining comfort 4 or better pool. A read on what is left, not a claim about how they play." },
+    nextStep: step ? { step: step.step, type: step.type, side: step.side,
+      acting: step.side === oppSide ? "opponent" : "us" } : null };
+}
+
+export function comfortWeightingGuide(state, ourSide = "Blue", weights = DEFAULT_WEIGHTS) {
+  const w = normalizeWeights(weights);
+  const top = recommend(state, ourSide, 1, w)[0] || null;
+  let workedExample = null;
+  if (top) {
+    const c = byName(top.name);
+    const comfort = top.type === "Ban"
+      ? (top.weAct ? c.comfortOpp : c.comfortUs)
+      : (top.weAct ? c.comfortUs : c.comfortOpp);
+    const perPoint = top.type === "Ban" ? 6 : 7;
+    workedExample = { name: top.name, type: top.type, side: top.side, comfort,
+      perPoint, basePoints: comfort * perPoint,
+      weightedPoints: Math.round(comfort * perPoint * w.comfort * 10) / 10,
+      totalScore: top.score, reasons: top.reasons };
+  }
+  return { weights: w,
+    scale: [
+      { value: 0, meaning: "Not played. Never counts toward pool depth." },
+      { value: 2, meaning: "Emergency only. Below the playable line, so depth ignores it." },
+      { value: 3, meaning: "Playable. Counts toward pool depth and cliff checks." },
+      { value: 4, meaning: "Comfort pick. Ban targets and denial value start here." },
+      { value: 5, meaning: "Signature pick. The first name a ban plan looks at." }
+    ],
+    formulas: [
+      "Ban comfort term: target comfort times 6, then times the comfort slider.",
+      "Pick comfort term: acting side comfort times 7, then times the comfort slider.",
+      "Tendency, open role, engage, frontline and damage split add their own points. Comfort never acts alone.",
+      "Pool pressure slider scales cliff and thin bonuses. Save for later slider scales the preservation cost on scarce comfort picks.",
+      "Sliders run 0% to 200%. At 0% comfort stops separating champions. At 200% a comfort 5 ban term is 60 points before any other term."
+    ],
+    sliderTable: [0, 0.5, 1, 1.5, 2].map(m => ({ slider: Math.round(m*100) + "%",
+      banComfort5: Math.round(5 * 6 * m), pickComfort5: Math.round(5 * 7 * m),
+      banComfort3: Math.round(3 * 6 * m), pickComfort3: Math.round(3 * 7 * m) })),
+    workedExample };
+}
+
+export function boardSummary(state, ourSide = "Blue", weights = DEFAULT_WEIGHTS) {
+  const w = normalizeWeights(weights);
+  const oppSide = ourSide === "Blue" ? "Red" : "Blue";
+  const step = currentStep(state);
+  const depth = allRolePoolDepth(state);
+  const model = opponentModel(state, ourSide, w);
+  const guide = comfortWeightingGuide(state, ourSide, w);
+  const edge = draftEdge(state, ourSide);
+  const sideLine = (side) => {
+    const picks = picksFor(state, side).map(c => c.name + " (" + c.role + ")");
+    const bans = bansFor(state, side);
+    return side + " picks: " + (picks.join(", ") || "none yet") +
+      ". Bans: " + (bans.join(", ") || "none yet") + ".";
+  };
+  const lines = [
+    "Fearless Ledger board summary",
+    "Game " + Math.min(state.game, state.bestOf) + " of " + state.bestOf +
+      ". Series score Blue " + (state.score?.Blue ?? 0) + ", Red " + (state.score?.Red ?? 0) +
+      ". Our side: " + ourSide + ". Opponent: " + oppSide + ".",
+    step ? "Next step: " + step.step + " of 20, " + step.side + " " + step.type.toLowerCase() + "."
+      : "Draft complete. Lock the game to apply Fearless.",
+    sideLine("Blue"), sideLine("Red"),
+    "Fearless locked (" + state.locked.length + "): " + (state.locked.join(", ") || "none yet") + ".",
+    "",
+    "All role pool depth. " + depth.rule + " Games left: " + depth.gamesLeft + "."
+  ];
+  for (const r of depth.roles) {
+    const fmt = (d) => d.depth + " playable, " + d.status + " (" +
+      (d.champions.map(c => c.name + " " + c.comfort + "/5" + (c.kind === "flex" ? " flex" : "")).join(", ") || "none") + ")";
+    lines.push(r.role + ": Us " + fmt(r.us) + " | Opponent " + fmt(r.opp) + ". " + r.verdict);
+  }
+  lines.push("", "Opponent model. " + model.basis);
+  for (const t of model.threatsByRole)
+    lines.push("Threats at " + t.role + " (depth " + t.depth + ", " + t.status + "): " +
+      (t.threats.map(x => x.name + " threat " + x.threat + ", comfort " + x.comfort + "/5, tendency " + x.tendency + "%").join("; ") || "none playable") + ".");
+  lines.push("Likely opponent picks: " + model.likelyPicks.map(x => x.name + " (" + x.score + ")").join(", ") + ".");
+  lines.push("Likely bans against us: " + model.likelyBansAgainstUs.map(x => x.name + " (" + x.score + ")").join(", ") + ".");
+  lines.push("Their remaining comfort pool shape: " + model.poolShape.count +
+    " champions at comfort 4 or better, engage " + model.poolShape.engage +
+    ", frontline " + model.poolShape.frontline + ", " + model.poolShape.adShare + "% physical.");
+  lines.push("", "Comfort weighting. Slider now " + Math.round(w.comfort*100) +
+    "%, pool pressure " + Math.round(w.pool*100) + "%, save for later " +
+    Math.round(w.preservation*100) + "%.");
+  for (const f of guide.formulas) lines.push(f);
+  if (guide.workedExample) {
+    const e = guide.workedExample;
+    lines.push("Worked example: top " + e.type.toLowerCase() + " " + e.name +
+      ", comfort " + e.comfort + "/5 times " + e.perPoint + " is " + e.basePoints +
+      " points, weighted to " + e.weightedPoints + ", total score " + e.totalScore + ".");
+  }
+  lines.push("Draft edge index " + edge.edge + ". " + edge.label + ". Index only, not a win rate.");
+  lines.push(coachBrief(state, ourSide, w));
+  return lines.join("\n");
+}
+
+// Share token: the full validated series payload, base64url encoded so it
+// rides in a link hash. Decoding runs the same import validation, so a
+// tampered link fails with a reason instead of loading a broken board.
+export function encodeShareToken(state, ourSide = "Blue", weights = DEFAULT_WEIGHTS) {
+  const text = JSON.stringify(serializeSeries(state, ourSide, weights));
+  const bytes = new TextEncoder().encode(text);
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+export function decodeShareToken(token) {
+  const clean = String(token || "").trim();
+  if (!clean) return { error: "Share link is empty." };
+  if (clean.length > 20000) return { error: "Share link is too long to be a board." };
+  if (!/^[A-Za-z0-9_-]+$/.test(clean)) return { error: "Share link contains characters a board link never uses." };
+  try {
+    const b64 = clean.replace(/-/g, "+").replace(/_/g, "/") +
+      "=".repeat((4 - clean.length % 4) % 4);
+    const bin = atob(b64);
+    const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+    return parseImported(new TextDecoder().decode(bytes));
+  } catch { return { error: "Share link could not be decoded." }; }
+}

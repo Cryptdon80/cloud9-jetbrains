@@ -17,6 +17,11 @@ targets, risk map and a coach brief, with every score printing its reasons.
    printed cost to our own pool.
 4. Toggle hard versus soft Fearless. Say plainly which one is the pro rule.
 5. Series risk map, then export the series JSON and reimport it.
+6. All role pool depth: every role, both sides, every playable champion.
+7. Opponent modelling: threats per role, likely picks, likely bans against us.
+8. Comfort weighting: scale, formulas, slider table, live worked example.
+9. Copy the share link, open it, and the exact board restores. Export the
+   plain text board summary for a coach chat.
 
 ## Rubric map
 
