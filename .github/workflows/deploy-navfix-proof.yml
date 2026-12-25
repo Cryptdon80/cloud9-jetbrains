@@ -1,0 +1,40 @@
+name: Deploy Fearless navfix proof
+on:
+  push:
+    branches: [main]
+    paths: ['fearless-navfix-proof.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract navfix proof bundle
+        run: |
+          rm -rf _extract && mkdir _extract
+          unzip -o fearless-navfix-proof.zip -d _extract
+          if [ -f _extract/index.html ]; then SRC=_extract; else SRC=$(find _extract -maxdepth 2 -name index.html -printf '%h\n' | head -1); fi
+          echo "SRC=$SRC"; ls -la "$SRC"
+          cp -a "$SRC"/. .
+          rm -rf _extract
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Deploy Fearless navfix proof bundle"
+          git push || true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
