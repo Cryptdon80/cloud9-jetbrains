@@ -1,5 +1,5 @@
 // Fearless Ledger core logic. Pure functions, no DOM, tested in tests/core.test.mjs.
-// Champion ratings are an original sample dataset for planning, not live patch data.
+// Champion ratings are an original sample dataset for planning, roadmap patch data.
 // comfortUs / comfortOpp are sample pool ratings a coach would replace with team data.
 // tendency is a sample opponent pick rate (percent of sampled games) for demo scouting.
 

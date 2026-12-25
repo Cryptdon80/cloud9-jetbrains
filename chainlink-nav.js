@@ -15,7 +15,7 @@
               ['Planner',[['Draft planner','#planner'],['Pool cliffs','#pools']]],
               ['Series',[['Series projection','#projection'],['Coach data','#coachdata']]],
               ['Coach',[['Coach brief','#brief']]]],
-      plain:['Method, proof and roadmap','#method'],
+      plain:['Method and limits','#method'],
       ctas:[['Start planning','#weights'],['Read the method','#method']]}
   };
   var key=document.title.toLowerCase().indexOf('knotwise')>-1?'knot':'fearless';
@@ -23,10 +23,7 @@
   document.body.classList.remove('navstyle-bold','navstyle-brex');
   document.body.classList.add('cl-nav');
   var word=burger.querySelector('.navstyle-menuword'); if(word)word.remove();
-  /* Panel must live at body level: inside the blurred sticky header its
-     fixed positioning is trapped against the header at the document top,
-     so opening it down the page left it sitting at the top (DoN, 24 Dec). */
-  document.body.appendChild(panel);
+  if(burger.parentNode)burger.parentNode.appendChild(panel);
   panel.classList.add('cl-panel');
   panel.setAttribute('aria-label','Main');
   var chev='<svg class="cl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>';
@@ -50,24 +47,17 @@
   panel.innerHTML=html;
   function close(){
     panel.classList.remove('open');
-    panel.setAttribute('aria-hidden','true');
     burger.classList.remove('open');
     burger.setAttribute('aria-expanded','false');
     burger.setAttribute('aria-label','Open menu');
     document.body.classList.remove('cl-open','menu-open','menuOpen','nav-open');
-    panel.querySelectorAll('.cl-group.open').forEach(function(g){
-      g.classList.remove('open');g.querySelector('.cl-row').setAttribute('aria-expanded','false');
-    });
-    var sb=panel.querySelector('.cl-search'); if(sb)sb.classList.remove('open');
-    var si=panel.querySelector('.cl-search input'); if(si&&si.value){si.value='';filter('');}
   }
   // Any menu link (group item, plain row, CTA, brand) closes the fixed
   // panel before the anchor jump, so scrolling back up never finds the
   // menu still sitting over the top of the page.
   panel.addEventListener('click',function(e){
     if(e.target.closest('a[href^="#"]')) close();
-  },true);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  });
   window.addEventListener('hashchange',function(){ if(panel.classList.contains('open')) close(); });
   panel.querySelector('.cl-close').addEventListener('click',close);
   panel.querySelectorAll('.cl-group').forEach(function(group){
@@ -107,11 +97,8 @@
     panel.querySelector('.cl-none').classList.toggle('show',!any);
   }
   input.addEventListener('input',function(){filter(input.value);});
-  panel.setAttribute('aria-hidden',panel.classList.contains('open')?'false':'true');
   new MutationObserver(function(){
-    var open=panel.classList.contains('open');
-    document.body.classList.toggle('cl-open',open);
-    panel.setAttribute('aria-hidden',open?'false':'true');
+    document.body.classList.toggle('cl-open',panel.classList.contains('open'));
   }).observe(panel,{attributes:true,attributeFilter:['class']});
   if(/[?&#]cl=open/.test(location.href)&&!panel.classList.contains('open'))burger.click();
   if(/[?&#]cl=search/.test(location.href)){if(!panel.classList.contains('open'))burger.click();searchBtn.click();}

@@ -32,7 +32,7 @@ function setMenu(open) {
 menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 document.addEventListener("click", (e) => {
-  if (menu.classList.contains("open") && !e.target.closest(".topbar, #menu")) setMenu(false);
+  if (menu.classList.contains("open") && !e.target.closest(".topbar")) setMenu(false);
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 

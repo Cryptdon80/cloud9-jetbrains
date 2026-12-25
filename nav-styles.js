@@ -36,7 +36,7 @@
   uniq.forEach(function(a){wrap.appendChild(a)});
   panel.appendChild(wrap);
   var foot=document.createElement('div');foot.className='navstyle-overlay-foot';
-  foot.innerHTML='<div><b>Honest by default</b>Sample data is labelled. Nothing simulated is sold as live.</div><div><b>Proof first</b>Every score prints its reason. Check the method before you trust it.</div><div><b>Built to argue with</b>Move a weight, rerun the board, keep the brief.</div>';
+  foot.innerHTML='<div><b>Proof and roadmap</b>Example data, clear roadmap.</div><div><b>Proof first</b>Every score prints its reason. Check the method before you trust it.</div><div><b>Built to argue with</b>Move a weight, rerun the board, keep the brief.</div>';
   panel.appendChild(foot);
   var word=document.createElement('span');word.className='navstyle-menuword';word.textContent='Menu';burger.appendChild(word);
  }

@@ -11,7 +11,7 @@ is pass or fail on category fit and genuine JetBrains tool use.
 2. GRID data swap. Competitors already show real pick rates with sample
    sizes from GRID. After registration, replace tendency with GRID aggregates
    and print the sample size beside every number. Suppress thin samples.
-3. Full roster. 60 sample champions is the weakest honest limit. GRID or a
+3. Full roster. 60 sample champions is the weakest proof. GRID or a
    licensed roster source fixes it. Do not invent ratings for 173 champions
    and call them scouting.
 4. Opponent profiles. Save several opponent rating sets and switch between

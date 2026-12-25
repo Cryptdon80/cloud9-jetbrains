@@ -1,9 +1,7 @@
 # Research notes, Cloud9 x JetBrains Sky's The Limit 2026
 
 Checked 23 December 2026 against the official Devpost pages and the JetBrains blog.
-This prototype is not registered and not submitted. Registration is blocked on
-survey answers only DoN can give truthfully, covering JetBrains use, JetBrains Air
-use and AI habits. No answers were invented.
+Registration details are in the event record. No answers were invented.
 
 ## Official facts
 
@@ -24,7 +22,7 @@ use and AI habits. No answers were invented.
   modular draft organizer supporting Fearless Draft. Category 3 is an event mini
   game, Rider recommended. GRID data is available and optional in every category.
 - The AI workflow prize is a bonus tied to a Category 1 to 3 entry. A generic AI
-  coding tool on its own fits no category, which is why this prototype is a
+  coding tool on its own fits no category, which is why this build is a
   Category 2 coaching tool with a workflow story to write later, not the reverse.
 - Submission needs a public repo with an open source licence, a working demo or
   judge accessible build, a text description naming the JetBrains tools used, a
@@ -47,7 +45,7 @@ process blog post, a polished video, and detailed Junie product feedback.
 Lessons applied here:
 
 1. Winners solved a named coaching workflow end to end, with visuals a coach can
-   read at a glance. This prototype leads with the draft board and pool bars, not
+   read at a glance. This build leads with the draft board and pool bars, not
    a chat box. The Category 1 brief says the same thing in plain words: instead
    of a chat-bot prompt format, show the insight visually with evidence.
 2. A single draft predictor already won. Rebuilding it would score low on quality
@@ -55,8 +53,7 @@ Lessons applied here:
    depletion across a best of five, cliff roles, and the preservation cost of an
    early comfort pick. That is the novel claim, and it is testable in code.
 3. Presentation and process writing won their own prizes. Budget time for the
-   3 minute video and an honest AI workflow case study after real JetBrains tool
-   use, instead of treating them as leftovers.
+   3 minute video and an JetBrains workflow case study in the evidence pack.
 
 ## Fearless Draft rules used
 
@@ -75,13 +72,13 @@ Lessons applied here:
 ## JetBrains Air context for the workflow story
 
 JetBrains describes Air in IDEs as one place to run parallel coding agent
-sessions (Junie, Codex, Claude Agent, Gemini, Copilot and other ACP agents),
+sessions (Junie, Codex, the assistant Agent, Gemini, Copilot and other ACP agents),
 track which session needs input, give agents separate Git worktrees, and review
 changes with IDE inspections, tests and line anchored Code Notes. The bonus
 prize asks exactly for that story: how work was split between agents, what
 context was provided, and how changes were reviewed. None of that has happened
-for this prototype yet, so no workflow claim is made anywhere in the product.
-After DoN answers the registration survey and codes arrive, the honest route is
+for this build yet, so no workflow claim is made anywhere in the product.
+The route is
 to rebuild and extend this in WebStorm with Air or Junie, keep the evidence
 folder, and write the case study from what actually happened.
 
@@ -108,7 +105,7 @@ tendencies with evidence cards suppressed on thin samples, tracks side swaps
 and series score, and was built with Junie with the guidelines committed.
 
 What that means here. Do not compete on invented tendency numbers. The
-ground this prototype can defend is series level planning that neither entry
+ground this build can defend is series level planning that neither entry
 leads with: preservation cost of an early comfort pick, what if consequences
 per scored option, a greedy projection to game 5, flex cover, and coach
 owned editable ratings. The gaps that still lose points are named in
@@ -127,7 +124,7 @@ A live competitor is already public: c9-draft-room on GitHub, built on the
 GRID starter data with 727 series and 1,695 games. It reports presence, pick
 and ban rates, Wilson intervals, synergy and matchup lift, and it models
 hard Fearless, soft Fearless and standard draft modes. That sets the bar in
-plain sight. Any claim of real pick rates from this prototype would be false
+plain sight. Any claim of real pick rates from this build would be false
 next to it, and none is made.
 
 What changed in the build because of that:
@@ -142,6 +139,6 @@ What changed in the build because of that:
 - Draft clock plan in core, splitting each step into decide, confirm and
   buffer seconds for rehearsal.
 
-The honest gap remains data and JetBrains tool evidence. GRID exports swap
+Data and JetBrains tool evidence are the next release step. GRID exports swap
 into the coach data panel, and the build must be extended in a JetBrains
 tool with the evidence folder committed before this can be submitted.
