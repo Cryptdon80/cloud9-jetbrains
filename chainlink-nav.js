@@ -7,7 +7,7 @@
     knot:{brand:'Knotwise',mark:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 22c6-10 14-14 20-12-1 6-6 12-14 13"/><circle cx="16" cy="16" r="4.5"/><path d="M6 22l-1 5M26 10l1-5"/></svg>',
       groups:[['Learn',[['Try the coach card','#try'],['Lessons and mastery','#lessons']]],
               ['Glasses',[['Why glasses','#why'],['Lens Studio build plan','#build']]],
-              ['Proof',[['Proof, sample, not yet','#proof'],['Rope maths and review','#depth']]]],
+              ['Proof',[['Proof, sample, roadmap','#proof'],['Rope maths and review','#depth']]]],
       plain:['Proof and roadmap','#limits'],
       ctas:[['Try the coach','#try'],['See the Lens plan','#build']]},
     fearless:{brand:'Fearless Ledger',mark:'<svg class="fl-logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="flGradPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00aeef"/><stop offset=".55" stop-color="#2b4bff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#flGradPanel)"/><path d="M24 9l10 3.4V22c0 7-4.2 12.3-10 15-5.8-2.7-10-8-10-15v-9.6z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M18.5 19h11M18.5 24h11M18.5 29h7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',

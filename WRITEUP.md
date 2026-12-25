@@ -20,8 +20,10 @@ targets, risk map and a coach brief, with every score printing its reasons.
 
 ## Rubric map
 
-- Technological implementation: Roadmap: JetBrains tool evidence
-  folder committed. Roadmap: evidence folder.
+- Technological implementation: JetBrains IDE proof gallery on the live
+  site and in the repo proof folder, cloud9-jetbrains project open with
+  index.html, README.md, menu-close-fix.js, styles.css and core.js,
+  captured 25 December 2026.
 - Design: complete planner loop, depth page between games, mobile first.
 - Potential impact: coaches plan depletion in spreadsheets today.
 - Quality of the idea: series level pool depletion, beside last round
@@ -34,3 +36,10 @@ Sample ratings for 60 champions, GRID exports on the roadmap. A public
 competitor already ships GRID backed rates with sample sizes. This build
 wins on series planning depth and coach workflow, and the coach data panel
 is where real team numbers or GRID exports land.
+
+## JetBrains proof
+
+The cloud9-jetbrains project was opened and reviewed in a JetBrains IDE on
+25 December 2026. Five screenshots are committed in `proof/` and shown in
+the JetBrains proof gallery on the live site: index.html, README.md,
+menu-close-fix.js, styles.css and core.js.

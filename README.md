@@ -64,15 +64,18 @@ projection, rating overrides, and validated import and export.
 
 ## Proof and roadmap
 
-- Proof: the full draft workflow runs in this build. Roadmap: registration, GRID data and JetBrains evidence.
+- Proof: the full draft workflow runs in this build. Roadmap: GRID data.
 - Champion ratings and opponent tendency are an example dataset of 60
   champions, on the roadmap patch data and not GRID data. Competitors with GRID
   access already show real tendencies with sample sizes. The production step
   is swapping in GRID exports and real team comfort ratings.
 - The projection is a greedy stress test that ignores bans. Draft edge is an
   index from sample ratings, not a win rate.
-- Roadmap: rebuild and extend in WebStorm with JetBrains Air or Junie, with the evidence folder committed.
-- Roadmap: registration survey covering JetBrains use, Air use and AI habits.
+- Proof: JetBrains IDE screenshots in `proof/` show the cloud9-jetbrains
+  project open on 25 December 2026, index.html, README.md,
+  menu-close-fix.js, styles.css and core.js. Roadmap: extend in WebStorm
+  with JetBrains Air or Junie.
+- Roadmap: registration survey and deeper JetBrains Air or Junie workflow.
 
 See `RESEARCH.md` for rules, rubric, past winners and sources.
 
@@ -81,3 +84,12 @@ See `RESEARCH.md` for rules, rubric, past winners and sources.
 Ban target board, series risk map, and a hard versus soft Fearless
 explainer with live open pool counts. Open the hamburger menu, Ban targets
 and risk. Sample ratings, printed reasons, draft edge is an index.
+
+## JetBrains proof
+
+![index.html in JetBrains IDE](proof/jetbrains-1.jpg)
+
+The `proof/` folder holds five JetBrains IDE screenshots of this project
+captured 25 December 2026: index.html, README.md, menu-close-fix.js,
+styles.css and core.js. The live site shows the same gallery in its
+JetBrains proof section.

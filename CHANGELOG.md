@@ -1,5 +1,12 @@
 # Changelog
 
+## 25 December 2026, light switch
+
+- Sun and moon light switch added at the right end of the split navigation bar.
+  Light stays the default approved design. Dark mode keeps the blue purple pink
+  mesh with readable panels, cards, controls and coach brief. Choice persists
+  in the browser with no flash on reload. Split nav, hero and features preserved.
+
 ## v4, 23 December 2026
 
 Real features, not decoration. Design kept: Stripe style blue, purple and pink

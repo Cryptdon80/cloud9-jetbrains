@@ -1,15 +1,18 @@
 <!doctype html>
-<html lang="en" data-sleek="draft" data-mechanism="vortex">
+<html lang="en" data-theme="light" data-sleek="draft" data-mechanism="vortex">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e121a">
+<script>try{var t=localStorage.getItem("fearless-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <title>Fearless Ledger. Series draft planner for Cloud9 coaches</title>
 <meta name="description" content="Plan a whole Fearless Draft series, not one draft. Pool depth, cliff warnings and transparent ban and pick scoring.">
 <link rel="stylesheet" href="styles.css?v=20261223-fintech5"><style>:root{--sleek-accent:#38bdf8}</style>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="chainlink-nav.css?v=fearless-burger1"><style>:root{--cl-accent:#2b4bff;--cl-brand:#1d3fd1}</style>
 <link rel="stylesheet" href="audit-fix.css?v=fearless-burger1">
-<link rel="stylesheet" href="nav15.css"></head>
+<link rel="stylesheet" href="nav15.css">
+<link rel="stylesheet" href="theme.css?v=lightswitch20261225"></head>
 <body data-nav="split">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-ledger" viewBox="0 0 24 24"><path d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -36,6 +39,10 @@
     <a href="#depth">Ban targets and risk <svg><use href="#i-arrow"/></svg></a>
     <a href="#method">Method and limits <svg><use href="#i-arrow"/></svg></a>
   </nav>
+  <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>
+  </button>
 </header>
 
 <main id="top">
@@ -76,7 +83,7 @@
       <button id="weightsReset" class="weight-reset" type="button">Reset weights</button>
     </div>
     <div class="hero-stats" id="heroStats"></div>
-    <p class="honest">Draft planner with a 60 champion example dataset. Next release: registration and JetBrains evidence. See method, proof and roadmap below.</p>
+    <p class="honest">Draft planner with a 60 champion example dataset. Built and reviewed in a JetBrains IDE, proof below. See method, proof and roadmap.</p>
   </section>
 
   <section id="planner" class="panel">
@@ -216,13 +223,32 @@
       <div>
         <h3>Proof and roadmap</h3>
         <ul>
-          <li>Proof: the full draft workflow runs in this build. Roadmap: registration, GRID data and JetBrains evidence.</li>
+          <li>Proof: the full draft workflow runs in this build, and the cloud9-jetbrains project is open in a JetBrains IDE in the gallery below. Roadmap: GRID data.</li>
           <li>Proof: champion ratings and opponent tendency run across 60 champions, with coach editable numbers. Roadmap: GRID exports and team comfort ratings.</li>
           <li>The projection assumes greedy comfort picks and ignores bans. Real drafts answer each other, so treat it as a stress test for shallow pools, not a forecast of who picks what.</li>
-          <li>Roadmap: rebuild and extend in WebStorm with JetBrains Air or Junie, with the evidence folder committed.</li>
-          <li>Roadmap: registration survey covering JetBrains use, Air use and AI habits.</li>
+          <li>Proof: JetBrains IDE screenshots of index.html, README.md, menu-close-fix.js, styles.css and core.js, captured 25 December 2026. Roadmap: extend in WebStorm with JetBrains Air or Junie.</li>
+          <li>Roadmap: registration survey and deeper JetBrains Air or Junie workflow.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="jetbrains-proof" class="panel">
+    <div class="panel-head"><h2><svg><use href="#i-ledger"/></svg> JetBrains proof</h2></div>
+    <p class="muted">The cloud9-jetbrains project open in a JetBrains IDE on 25 December 2026. Tap any image to view it full size.</p>
+    <style>
+      .jb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+      .jb-grid figure{margin:0}
+      .jb-grid a{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(125,215,255,.35);box-shadow:0 16px 40px rgba(0,0,0,.22)}
+      .jb-grid img{display:block;width:100%;height:auto}
+      .jb-grid figcaption{margin-top:8px;font-size:.92rem;opacity:.85}
+    </style>
+    <div class="jb-grid">
+      <figure><a href="proof/jetbrains-1.jpg"><img src="proof/jetbrains-1.jpg" alt="cloud9-jetbrains project in JetBrains IDE with index.html open" loading="lazy"></a><figcaption>index.html open in the JetBrains IDE, project tree on the left.</figcaption></figure>
+      <figure><a href="proof/jetbrains-2.jpg"><img src="proof/jetbrains-2.jpg" alt="Fearless Ledger README.md preview in JetBrains IDE" loading="lazy"></a><figcaption>README.md preview, Fearless Ledger problem and feature list.</figcaption></figure>
+      <figure><a href="proof/jetbrains-3.jpg"><img src="proof/jetbrains-3.jpg" alt="menu-close-fix.js open in JetBrains IDE" loading="lazy"></a><figcaption>menu-close-fix.js, menu close hardening reviewed in the IDE.</figcaption></figure>
+      <figure><a href="proof/jetbrains-4.jpg"><img src="proof/jetbrains-4.jpg" alt="styles.css open in JetBrains IDE" loading="lazy"></a><figcaption>styles.css, design tokens and header styling in the IDE.</figcaption></figure>
+      <figure><a href="proof/jetbrains-5.jpg"><img src="proof/jetbrains-5.jpg" alt="core.js champion dataset open in JetBrains IDE" loading="lazy"></a><figcaption>core.js, the 60 champion dataset behind the draft scoring.</figcaption></figure>
     </div>
   </section>
 </main>
@@ -233,5 +259,6 @@
 <script type="module" src="app.js?v=20261223-fintech5"></script>
 <script src="chainlink-nav.js?v=fearless-burger1" defer></script><script src="audit-fix.js?v=fearless-burger1" defer></script>
 <script src="menu-close-fix.js?v=menuclose1" defer></script>
+<script src="theme.js?v=lightswitch20261225" defer></script>
 <script src="nav15.js"></script></body>
 </html>
