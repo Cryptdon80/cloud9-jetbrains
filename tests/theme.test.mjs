@@ -8,10 +8,12 @@ const js = readFileSync(new URL("../theme.js", import.meta.url), "utf8");
 let passed = 0;
 const t = (name, fn) => { fn(); passed++; console.log("ok - " + name); };
 
-t("split nav preserved with theme switch in header", () => {
-  assert.match(html, /data-nav="split"/);
-  assert.match(html, /nav15\.css/);
-  assert.match(html, /nav15\.js/);
+t("single header nav with theme switch, no second links row", () => {
+  assert.match(html, /data-nav="single"/);
+  assert.ok(!html.includes("nav15"), "no nav15 second row");
+  assert.ok(!html.includes("n15-links"), "no injected links row");
+  assert.match(html, /navfix\.css/);
+  assert.match(html, /navfix\.js/);
   const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
   assert.match(header, /id="themeBtn"/);
   assert.match(header, /icon-moon/);

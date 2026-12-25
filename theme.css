@@ -1,7 +1,7 @@
-/* Fearless Ledger light switch 2026-12-25. Split nav preserved.
+/* Fearless Ledger light switch 2026-12-25. Single header nav.
    Light is the approved original. Dark keeps the blue purple pink mesh. */
 
-/* Toggle sits at the right end of the split bar, links stay centred. */
+/* Toggle sits at the right end of the single header bar. */
 header.topbar .theme-btn{order:2;flex:0 0 auto;margin-left:auto;width:44px;height:44px;
   border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;
   background:#fff;color:#0a2540;border:1px solid rgba(255,255,255,.35);
@@ -16,7 +16,6 @@ html[data-theme="dark"] header.topbar .theme-btn .icon-sun{display:block}
 html[data-theme="dark"] header.topbar .theme-btn .icon-moon{display:none}
 @media(max-width:760px){
   header.topbar .theme-btn{width:42px;height:42px}
-  body[data-nav=split] .n15-links{order:3}
 }
 
 /* Dark mode */
@@ -24,11 +23,7 @@ html[data-theme="dark"] body{background:
   radial-gradient(900px 520px at 85% -80px,rgba(0,174,239,.24),transparent 62%),
   radial-gradient(700px 500px at -10% 22%,rgba(99,91,255,.20),transparent 60%),
   #04070d;color:#f7fbff}
-html[data-theme="dark"] body[data-nav=split] header{
-  background:rgba(7,12,22,.94)!important;border-bottom:1px solid rgba(125,215,255,.22)!important}
-html[data-theme="dark"] .n15-links a{color:rgba(247,251,255,.82)!important}
-html[data-theme="dark"] .n15-links a:hover,
-html[data-theme="dark"] .n15-links a.active{background:rgba(0,174,239,.20);color:#fff!important}
+html[data-theme="dark"] header.topbar{background:rgba(7,12,22,.96)!important;border-bottom:1px solid rgba(125,215,255,.22)!important}
 
 html[data-theme="dark"] .hero{background:#07101e;color:#f7fbff;
   box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(125,215,255,.18)}
