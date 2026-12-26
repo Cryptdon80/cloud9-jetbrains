@@ -28,3 +28,5 @@ html[data-theme=dark] .judge-card{background:#0d213f;color:#eef6ff;border-color:
 html[data-theme=dark] .hero h1{text-shadow:none}
 @media (prefers-reduced-motion:reduce){.sealed-inner,.judge-card{transition:none;transform:none}}
 @media (max-width:640px){.sealed-inner{padding:1.15rem;border-radius:22px}.sealed-grid{grid-template-columns:repeat(2,1fr)}}
+
+.hero .eyebrow{width:fit-content;max-width:100%}
